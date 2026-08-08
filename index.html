@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Davila - Software Engineer, Educator &amp; Health-Tech Builder</title>
+<meta name="description" content="Zonko Mbianda Grace Davila Software Engineering student at AICS, teacher at HI-MED, and IT engineer at OHCA.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="brand">ZMGD.</a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <a href="#" id="navContactLink" class="btn btn-primary">Get in touch</a>
+      <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============================= HOME ============================= -->
+  <section id="home">
+    <div class="wrap">
+      <div class="hero-eyebrow reveal"><span class="dot"></span><span>Available for internships &amp; collaborations</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            <span class="line"><span id="heroLine1"></span></span>
+            <span class="line"><span id="heroLine2"></span></span>
+          </h1>
+          <p class="hero-sub reveal" id="heroSub"></p>
+          <div class="hero-actions reveal">
+            <a href="#experience" class="btn btn-primary">See my work</a>
+            <a href="#about" class="btn btn-ghost">More about me</a>
+          </div>
+          <div class="vitals reveal">
+            <div><div class="v-label">Student</div><div class="v-value" id="vitalsStudent"></div></div>
+            <div><div class="v-label">Teacher</div><div class="v-value" id="vitalsTeacher"></div></div>
+            <div><div class="v-label">IT Engineer</div><div class="v-value" id="vitalsEngineer"></div></div>
+          </div>
+        </div>
+        <div class="hero-photo reveal">
+          <img id="heroPhoto" src="" alt="">
+        </div>
+      </div>
+      <div class="scroll-cue reveal"><a href="#about" aria-label="Scroll down">↓</a></div>
+    </div>
+  </section>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section id="about" class="page-section">
+    <div class="wrap">
+      <div class="about-hero reveal">
+        <div class="about-name"><span id="aboutFirstName"></span><span id="aboutLastName"></span></div>
+        <div class="about-meta">
+          <div class="about-role" id="aboutRole"></div>
+          <div class="about-loc" id="aboutLoc"></div>
+          <div class="about-social">
+            <a id="socialGithub" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a id="socialLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a id="socialWattpad" href="#" target="_blank" rel="noopener">Wattpad</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="about-row"><span>Location</span><span id="rowLocation"></span></div>
+          <div class="about-row"><span>School</span><span id="rowSchool"></span></div>
+          <div class="about-row"><span>Level</span><span id="rowLevel"></span></div>
+          <div class="about-row"><span>Teaching</span><span id="rowTeaching"></span></div>
+          <div class="about-row"><span>IT Engineering</span><span id="rowEngineering"></span></div>
+          <div class="about-row"><span>Languages</span><span id="rowLanguages"></span></div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+          <h2 class="sec-title" style="margin-bottom:22px;">A builder moving between health, education, and code.</h2>
+          <div id="aboutParas"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FOCUS (bridge) ============================= -->
+  <section id="focus" class="page-section">
+    <div class="wrap">
+      <span class="eyebrow reveal">Where I focus</span>
+      <h2 class="sec-title reveal">Three threads, one practice.</h2>
+      <p class="sec-sub reveal">Teaching, healthcare technology, and full-stack engineering each one sharpens the other.</p>
+      <div class="service-grid reveal-stagger">
+        <div class="service-card">
+          <div class="service-icon">📐</div>
+          <h3>Teaching &amp; Mentorship</h3>
+          <p>Guiding <span id="focusTeacherOrg"></span> students through mathematics, physics, chemistry, and biology for competitive entrance exams.</p>
+          <a href="#experience" class="project-link">See experience →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🩺</div>
+          <h3>Health-Focused Systems</h3>
+          <p>From OHCA's digital outreach to hospital management and inter-hospital data exchange — a recurring throughline in my technical work.</p>
+          <a href="#projects" class="project-link">See projects →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧩</div>
+          <h3>Full-Stack Engineering</h3>
+          <p>End-to-end systems built with React, Java Spring Boot, PHP, and Node — from database schema to interface, with UML and MERISE discipline behind them.</p>
+          <a href="#skills" class="project-link">See skills →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= EXPERIENCE ============================= -->
+  <section id="experience" class="page-section">
+    <div class="wrap">
+      <span class="eyebrow reveal">Experience</span>
+      <h2 class="sec-title reveal">Where I show up.</h2>
+      <p class="sec-sub reveal">Teaching, community IT work, and the academic engineering projects built alongside them.</p>
+
+      <div id="experienceList"></div>
+
+      <p class="reveal" style="margin-top:8px;">The systems behind these roles hospital platforms, marketplaces, and learning tools continue below, and across <span id="expRepoCount"></span> repositories on GitHub.</p>
+    </div>
+  </section>
+
+  <!-- ============================= SKILLS ============================= -->
+  <section id="skills" class="page-section">
+    <div class="wrap">
+      <span class="eyebrow reveal">Skills</span>
+      <h2 class="sec-title reveal">What I work with.</h2>
+      <p class="sec-sub reveal">Languages, frameworks, and tools I use to design and build full-stack products.</p>
+      <div class="skills-grid reveal-stagger" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================= PROJECTS ============================= -->
+  <section id="projects" class="page-section">
+    <div class="wrap">
+      <span class="eyebrow reveal">Selected work</span>
+      <h2 class="sec-title reveal">A few things I've built.</h2>
+      <p class="sec-sub reveal">A small selection from <span id="projectRepoCount"></span> repositories on GitHub the rest live there.</p>
+      <div class="project-grid reveal-stagger" id="projectsGrid"></div>
+      <div class="project-more reveal">
+        <a id="seeAllReposLink" href="#" class="btn btn-ghost" target="_blank" rel="noopener">See all repositories on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CERTIFICATIONS ============================= -->
+  <section id="certifications" class="page-section">
+    <div class="wrap">
+      <span class="eyebrow reveal">Certifications</span>
+      <h2 class="sec-title reveal">Credentials.</h2>
+      <p class="sec-sub reveal">Formal certifications and training.</p>
+      <div class="cert-grid reveal-stagger" id="certGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================= STATS ============================= -->
+  <section id="stats">
+    <div class="wrap">
+      <span class="eyebrow reveal">By the numbers</span>
+      <h2 class="sec-title reveal">A quick snapshot.</h2>
+      <div class="stats-grid reveal-stagger" style="margin-top:56px;">
+        <div><div class="stat-num" id="statRepos"></div><div class="stat-label">GitHub repositories</div></div>
+        <div><div class="stat-num" id="statModules"></div><div class="stat-label">Modules built for SynapseCare</div></div>
+        <div><div class="stat-num" id="statChapters"></div><div class="stat-label">Chapters authored on Wattpad</div></div>
+        <div><div class="stat-num" id="statLanguages"></div><div class="stat-label">Working languages: FR / EN</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+      </div>
+      <div class="footer-social">
+        <a id="footerGithub" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a id="footerLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="footerWattpad" href="#" target="_blank" rel="noopener">Wattpad</a>
+      </div>
+    </div>
+    <div class="footer-brand reveal">ZMGD.</div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear"></span> Davila Zonko. Built in Yaoundé, Cameroon.</span>
+      <span>Software Engineering · AICS</span>
+    </div>
+  </div>
+</footer>
+
+<a href="admin/index.html" style="position:fixed; bottom:16px; right:16px; z-index:200; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-dim); opacity:0.45; background:var(--surface); border:1px solid var(--line); padding:6px 10px; border-radius:8px;">admin ↗</a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="assets/js/render.js"></script>
+</body>
+</html>
