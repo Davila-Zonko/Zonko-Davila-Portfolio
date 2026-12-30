@@ -34,7 +34,6 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
       { key: 'school', label: 'School' },
       { key: 'level', label: 'Year' },
       { key: 'languages', label: 'Languages' },
-      { key: 'statRank', label: 'Class ranking' },
       { key: 'statRepos', label: 'Number of GitHub repositories' },
       { key: 'statLanguages', label: 'Number of languages' },
     ],

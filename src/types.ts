@@ -26,7 +26,6 @@ export interface Settings {
   phone1: string;
   phone2: string;
   whatsapp: string;
-  statRank: string;
   statRepos: string;
   statLanguages: string;
 }

@@ -78,7 +78,6 @@ export function App() {
   const phones = [s.phone1, s.phone2].filter(Boolean);
   const whatsapp = (s.whatsapp ?? '').replace(/\D/g, '');
   const stats = [
-    [s.statRank, 'in my class, Level 1'],
     [s.statRepos, 'public repositories'],
     [s.statLanguages, 'languages spoken'],
   ].filter(([value]) => value);
