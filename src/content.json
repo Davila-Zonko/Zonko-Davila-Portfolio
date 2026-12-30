@@ -189,12 +189,15 @@
           "image": "screens/synapsecare-login.webp",
           "caption": "The sign-in page for patients and hospital staff."
         }
-      ]
+      ],
+      "problem": "Each hospital usually keeps its own patient records, so important information can go missing when a patient is transferred.",
+      "part": "I modelled the system with UML, designed the interface and built it with React, Node.js, TypeScript, Fastify and PostgreSQL. It uses AES-256 encryption and gives each role its own access rights.",
+      "result": "19.5/20 at my final defence in October 2026."
     },
     {
       "id": "proj-8",
       "title": "HomeoTrace",
-      "description": "Follows a patient's blood pressure, blood glucose and other measurements, so doctors can see how they change over time.",
+      "description": "A desktop prototype that records blood pressure and blood glucose and shows how they change over time.",
       "image": "",
       "githubUrl": "https://github.com/Davila-Zonko/HomeoTrace",
       "tags": [
@@ -206,7 +209,7 @@
       "title": "Odontology",
       "description": "Helps dental practitioners manage their schedules and patient appointments.",
       "image": "",
-      "githubUrl": "https://github.com/Davila-Zonko/Odontology",
+      "githubUrl": "",
       "tags": [
         "Full-stack"
       ]

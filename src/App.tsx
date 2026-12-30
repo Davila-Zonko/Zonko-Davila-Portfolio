@@ -13,6 +13,40 @@ const NAV = [
   ['contact', 'Contact me'],
 ];
 
+/** The menu entry for the part of the page on screen. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState('top');
+  useEffect(() => {
+    const update = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = NAV.filter(([id]) => document.getElementById(id)!.getBoundingClientRect().top <= innerHeight / 3);
+      setCurrent(atEnd ? 'contact' : passed.at(-1)?.[0] ?? 'top');
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    return () => {
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
+    };
+  }, []);
+  return current;
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [label, setLabel] = useState('Copy email');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setLabel('Copied');
+    } catch {
+      setLabel('Could not copy');
+    }
+    setTimeout(() => setLabel('Copy email'), 2000);
+  };
+  return <button type="button" className="copy" onClick={copy}><span aria-live="polite">{label}</span></button>;
+}
+
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light');
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
@@ -36,6 +70,7 @@ function ThemeToggle() {
 export function App() {
   const [content] = useState(loadContent);
   const [menu, setMenu] = useState(false);
+  const current = useCurrentSection();
   const s = content.settings;
   const paragraphs = [s.aboutParagraph1, s.aboutParagraph2, s.aboutParagraph3, s.aboutParagraph4].filter(p => p.trim());
   const contact = s.contactEmail ? `mailto:${s.contactEmail}` : safeUrl(s.linkedinUrl);
@@ -54,7 +89,7 @@ export function App() {
       <header>
         <a className="brand" href="#top">{s.shortName}</a>
         <nav id="menu" className={menu ? 'open' : ''} aria-label="Main">
-          {NAV.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}
+          {NAV.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={current === id || undefined} onClick={() => setMenu(false)}>{label}</a>)}
         </nav>
         <ThemeToggle />
         <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
@@ -164,6 +199,7 @@ export function App() {
                   {s.contactEmail || 'Message me on LinkedIn'}
                 </a>
               )}
+              {s.contactEmail && <CopyButton text={s.contactEmail} />}
               {whatsapp && <a className="button" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a>}
             </div>
             {phones.length > 0 && (
@@ -176,6 +212,7 @@ export function App() {
         </div>
         <p className="fine">
           <span>© {new Date().getFullYear()} {s.fullName}, Yaoundé</span>
+          <a href="#top">Back to top</a>
           <a href="/admin/">Admin</a>
         </p>
       </footer>

@@ -89,6 +89,9 @@ export const COLLECTIONS: CollectionSpec[] = [
       { key: 'githubUrl', label: 'GitHub link', kind: 'url' },
       { key: 'tags', label: 'Technologies, separated by commas', kind: 'tags' },
       { key: 'image', label: 'Picture (leave empty to use the drawn box)', kind: 'image' },
+      { key: 'problem', label: 'The problem (projects with screens only)', kind: 'long' },
+      { key: 'part', label: 'What I did (projects with screens only)', kind: 'long' },
+      { key: 'result', label: 'The result (projects with screens only)', kind: 'long' },
     ],
   },
   {

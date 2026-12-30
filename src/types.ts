@@ -58,6 +58,10 @@ export interface Project {
   image: string;
   githubUrl: string;
   tags: string[];
+  /** Shown in the project window, which opens when a project has screens. */
+  problem?: string;
+  part?: string;
+  result?: string;
   screens?: Screen[];
 }
 

@@ -131,17 +131,19 @@ export function ProjectPack({ project, index }: { project: Project; index: numbe
     </div>
   );
   if (screens.length > 0) {
+    const story = [['The problem', project.problem], ['What I did', project.part], ['The result', project.result]].filter(([, text]) => text);
     return (
       <li className="has-screens">
         {box}
         <span className="pack-text">{project.description}</span>
-        <button type="button" className="see" onClick={open}>See the screens</button>
+        <button type="button" className="see" onClick={open}>See the project</button>
         {url && <a className="code" href={url} target="_blank" rel="noopener">View the code</a>}
-        <dialog ref={dialog} className="screens" aria-label={`Screens of ${project.title}`} onClick={e => e.target === dialog.current && dialog.current.close()}>
+        <dialog ref={dialog} className="screens" aria-label={project.title} onClick={e => e.target === dialog.current && dialog.current.close()}>
           <header>
             <h3>{project.title}</h3>
             <button type="button" onClick={() => dialog.current?.close()}>Close</button>
           </header>
+          {story.length > 0 && <dl>{story.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
           {screens.map(screen => (
             <figure key={screen.image}>
               <img src={imageSrc(screen.image)} alt={screen.caption} loading="lazy" />
