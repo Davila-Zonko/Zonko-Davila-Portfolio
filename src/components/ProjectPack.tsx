@@ -21,7 +21,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   homeotrace: {
-    look: 'plum',
+    look: 'slate',
     art: (
       <>
         <path className="a2" d="M0 66H200V104H0Z" />
@@ -31,7 +31,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   odontology: {
-    look: 'lilac',
+    look: 'silver',
     art: (
       <>
         <circle className="a2" cx="142" cy="64" r="74" />
@@ -41,7 +41,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   hospital: {
-    look: 'raspberry',
+    look: 'steel',
     art: (
       <>
         <path className="a2" d="M0 72H200V120H0Z" />
@@ -61,7 +61,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   syncora: {
-    look: 'peach',
+    look: 'sage',
     art: (
       <>
         <circle className="a2" cx="70" cy="60" r="48" />
@@ -71,7 +71,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   docketflow: {
-    look: 'rose',
+    look: 'pearl',
     art: (
       <>
         <path className="a2" d="M28 40L108 18L132 104L52 126Z" />
@@ -82,7 +82,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
   marketi: {
-    look: 'berry',
+    look: 'charcoal',
     art: (
       <>
         <path className="a1" d="M24 22H86L118 60L86 98H24Z" />
@@ -94,7 +94,7 @@ const DESIGNS: Record<string, Design> = {
     ),
   },
 };
-const LOOKS = ['lilac', 'raspberry', 'green', 'peach', 'rose', 'berry'];
+const LOOKS = ['silver', 'steel', 'green', 'sage', 'pearl', 'charcoal'];
 const capsule = (
   <g transform="rotate(-28 100 60)">
     <path className="a1" d="M100 30H60A30 30 0 0 0 60 90H100Z" />

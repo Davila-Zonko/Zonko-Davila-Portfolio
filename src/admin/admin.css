@@ -1,6 +1,6 @@
-:root { color-scheme: light; --ink: #3a0d25; --soft: #74505f; --rule: #ecd0da; --wall: #fbc3d3; }
+:root { color-scheme: light; --ink: #22242a; --soft: #5a5e68; --rule: #dddee2; --wall: #d9dade; }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: #fff6f9; color: var(--ink); font: 16px/1.5 'Albert Sans', system-ui, sans-serif; }
+body { margin: 0; background: #f6f6f8; color: var(--ink); font: 16px/1.5 'Albert Sans', system-ui, sans-serif; }
 h1, h2, legend, aside strong { font-family: Unbounded, sans-serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
 h1 { margin: 0 0 24px; font-size: 28px; }
 h2 { margin: 0 0 8px; font-size: 18px; }
@@ -9,7 +9,7 @@ button, .file { display: inline-flex; align-items: center; min-height: 44px; pad
 button:disabled { opacity: .35; cursor: default; }
 .primary { background: var(--ink); color: #fff; }
 .danger { border-color: #b3123f; color: #b3123f; }
-:focus-visible, .file:focus-within { outline: 3px solid #cf1b62; outline-offset: 2px; }
+:focus-visible, .file:focus-within { outline: 3px solid #006b47; outline-offset: 2px; }
 .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; align-items: start; padding: 28px 18px; background: var(--wall); }
 aside strong { padding-left: 14px; }
@@ -21,11 +21,11 @@ fieldset, main section { margin: 0 0 22px; padding: 22px; border: 1px solid var(
 legend { padding: 0 8px; margin-left: -8px; font-size: 17px; }
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
 label { font-weight: 600; }
-input:not([type='file']), textarea { width: 100%; padding: 10px 12px; border: 1px solid #c795aa; border-radius: 10px; background: #fff; }
+input:not([type='file']), textarea { width: 100%; padding: 10px 12px; border: 1px solid #9a9ea9; border-radius: 10px; background: #fff; }
 textarea { resize: vertical; }
 .picture, .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .picture img { width: 84px; height: 84px; object-fit: contain; border-radius: 10px; background: var(--wall); }
-.save { position: sticky; bottom: 0; padding: 14px 0; background: #fff6f9; }
+.save { position: sticky; bottom: 0; padding: 14px 0; background: #f6f6f8; }
 .items { margin: 24px 0 0; padding: 0; list-style: none; }
 .item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 0; border-top: 1px solid var(--rule); }
 .item > div { flex: 1 1 260px; }
