@@ -27,7 +27,6 @@ export interface Settings {
   phone2: string;
   whatsapp: string;
   statRepos: string;
-  statLanguages: string;
 }
 
 export interface Experience {

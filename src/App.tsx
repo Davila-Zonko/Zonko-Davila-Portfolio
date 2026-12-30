@@ -77,10 +77,6 @@ export function App() {
   const links = [['GitHub', s.githubUrl], ['LinkedIn', s.linkedinUrl], ['Internet Archive', s.bookUrl]].filter(([, url]) => safeUrl(url));
   const phones = [s.phone1, s.phone2].filter(Boolean);
   const whatsapp = (s.whatsapp ?? '').replace(/\D/g, '');
-  const stats = [
-    [s.statRepos, 'public repositories'],
-    [s.statLanguages, 'languages spoken'],
-  ].filter(([value]) => value);
 
   return (
     <>
@@ -154,8 +150,6 @@ export function App() {
               </dl>
             </div>
           </div>
-          <ul className="stats">{stats.map(([value, label]) => <li key={label}><strong>{value}</strong> {label}</li>)}</ul>
-
           <h2 id="experience">Where I show up</h2>
           <ol className="jobs">
             {content.experience.map(job => (
