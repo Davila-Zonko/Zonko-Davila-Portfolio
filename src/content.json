@@ -9,7 +9,7 @@
     "heroPhoto": "davila-zonko.webp",
     "roleStudent": "Software engineering, IAI Cameroun",
     "roleTeacher": "HI-MED entrance exam centre",
-    "roleEngineer": "Oral Health Community Association",
+    "roleEngineer": "Oral Health Community Alliance",
     "location": "Yaoundé, Cameroon",
     "school": "IAI Cameroun (African Institute of Computer Sciences)",
     "level": "Level 3, Software Engineering",
@@ -36,32 +36,32 @@
       "id": "exp-2",
       "roleTitle": "Teacher",
       "organization": "HI-MED, Highway to Medicine and Engineering Dreams",
-      "dateLabel": "Current",
+      "dateLabel": "2024 to present",
       "description": "I teach mathematics, physics, chemistry and biology to students preparing for competitive medical and engineering entrance exams. HI-MED awarded me its Certificate of Teaching Excellence in October 2025.",
       "tags": []
     },
     {
       "id": "exp-1",
       "roleTitle": "IT Engineer",
-      "organization": "Oral Health Community Association (OHCA)",
-      "dateLabel": "Current",
+      "organization": "Oral Health Community Alliance (OHCA)",
+      "dateLabel": "January 2026 to present",
       "description": "I design and build the websites, applications and flyers behind OHCA's community outreach, including material for public health awareness events.",
       "tags": []
     },
     {
-      "id": "exp-5",
-      "roleTitle": "Community Manager",
-      "organization": "Epsilon",
-      "dateLabel": "Student project",
-      "description": "Epsilon is an app my group built to share course documents with students moving from Level 2 to Level 3. I ran its pages, wrote its announcements and kept its users informed.",
+      "id": "exp-3",
+      "roleTitle": "Professional internship, Year 2",
+      "organization": "REALIZE",
+      "dateLabel": "2025 to 2026",
+      "description": "I designed and built SynapseCare here, and led its UML modelling, interface design and academic documentation.",
       "tags": []
     },
     {
-      "id": "exp-3",
-      "roleTitle": "Capstone internship, SynapseCare",
-      "organization": "Hosted by REALIZE, supervised by IAI Cameroun",
-      "dateLabel": "2025 to 2026",
-      "description": "I led the UML modelling, interface design and academic documentation for the inter-hospital record exchange system.",
+      "id": "exp-6",
+      "roleTitle": "Academic internship, Year 1",
+      "organization": "Nanodev",
+      "dateLabel": "2024 to 2025",
+      "description": "I gained hands-on experience in web development, database management and software projects.",
       "tags": []
     },
     {
@@ -75,6 +75,14 @@
         "Node.js",
         "PostgreSQL"
       ]
+    },
+    {
+      "id": "exp-5",
+      "roleTitle": "Community Manager",
+      "organization": "Epsilon",
+      "dateLabel": "Student project",
+      "description": "Epsilon is an app my group built to share course documents with students moving from Level 2 to Level 3. I ran its pages, wrote its announcements and kept its users informed.",
+      "tags": []
     }
   ],
   "skillGroups": [
