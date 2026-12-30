@@ -1,89 +1,44 @@
-# Grace Davila — Portfolio (Pure HTML/CSS/JS)
+# Davila Zonko, portfolio
 
-No server, no database, no install step. Open `index.html` in a browser and it works.
-Content is edited through a password-gated dashboard at `/admin`, saved to the browser's
-`localStorage`.
+A React and TypeScript site built with Vite. It has two pages: the public site at `/` and a content editor at `/admin/`.
 
-## Running it
+## Run it
 
-Just open `index.html` — directly as a file, or via any static file server
-(e.g. VS Code's "Live Server" extension, or `python3 -m http.server`).
-
-## Editing content
-
-Go to `admin/index.html` (there's also a small "admin ↗" link in the bottom-right corner
-of the public site).
+You need Node.js 22 or newer.
 
 ```
-Password: ChangeMe123!
+npm install
+npm run dev
 ```
 
-**Change this before sharing the site with anyone.** There's no password-reset flow —
-to set a new one:
-1. Open `admin/index.html` in your browser, open the browser console (F12 → Console).
-2. Run: `await AdminAuth.hashPassword("your new password")` — it prints a long hex string.
-3. Open `admin/auth.js`, find the line starting `const PASSWORD_HASH = ...`, and replace
-   the value with what you just printed.
+`npm run build` type-checks the code and writes the finished site to `dist/`.
 
-## ⚠ Important limitation: this device only
+## Change the content
 
-There is no backend, so there is no shared database. Everything you edit in the dashboard
-is saved in **this browser's local storage** — it does not automatically appear for
-visitors on other devices, or even in a different browser on your own computer.
+All text, links and lists live in `src/content.json`. Pictures live in `public/`.
 
-To make your edits visible to real visitors, use the **Backup & Sync** tab in the
-dashboard:
+You can edit the file directly, or use the editor:
 
-- **Download updated data.js** — this is the important one. It bakes your current edits
-  into a new `data.js` file. Replace `assets/js/data.js` in your project folder with it,
-  then re-upload/re-deploy the site (wherever you're hosting it). That becomes the new
-  "factory default" every visitor sees.
-- **Download backup (.json)** — a portable snapshot of everything, useful for moving
-  your in-progress edits to a different browser/computer via **Import**, or just as a
-  safety backup before making big changes.
-- **Reset everything** — wipes local edits and restores the last published `data.js`.
+1. Open `/admin/` and log in. The starting password is `ChangeMe123!`. Change it by following the note at the top of `src/admin/auth.ts`.
+2. Make your edits. They are saved only in your own browser, so visitors do not see them yet.
+3. Go to **Publish and backup** and download `content.json`.
+4. Replace `src/content.json` with it, commit and push.
 
-A practical workflow: edit locally in the dashboard until it looks right, click
-**Download updated data.js**, replace the file, redeploy. Repeat whenever you have new
-content.
+Backups made with the old version of the site can be restored from the same page.
 
-## What's editable
+The password runs in the browser, so it keeps casual visitors out of the editor but does not protect secrets. There are none to protect: the editor cannot change the live site.
 
-| Admin tab | Powers |
-|---|---|
-| **Site & About** | Hero heading/subtitle, your photo, the four About paragraphs, vitals strip, social links, contact email, stats strip |
-| **Experience** | Add/edit/delete/reorder entries |
-| **Skills** | Skill groups (cards) and the chips inside each |
-| **Projects** | Title, description, image, GitHub link, tags |
-| **Certifications** | Title, period, image |
+## Hosting
 
-Images are stored as embedded base64 data (not separate files), capped at 2MB each to
-keep `localStorage` usage reasonable — browsers typically allow 5–10MB of `localStorage`
-per site, so keep an eye on total image count if you're adding a lot of certificates.
+`vercel.json` holds the Vercel settings. When the repository is connected to a Vercel project, every push to `main` publishes the site and every other branch gets a preview link.
 
-## Security note
+## Where things are
 
-The admin login is a **UX convenience, not real security**. Since everything runs in the
-browser with no server to enforce anything, someone comfortable with browser dev tools
-could bypass the password screen entirely. Don't rely on it to protect anything sensitive
-— it's there to stop casual visitors from poking at the editor, nothing more. If you need
-real authentication and multi-device sync, the PHP + MySQL version built earlier is the
-one to use instead.
-
-## Folder structure
-
-```
-portfolio-static/
-├── index.html              ← public site (shell — content injected by render.js)
-├── admin/
-│   ├── index.html           ← login + dashboard UI
-│   ├── auth.js               ← password gate (SHA-256, client-side only)
-│   └── app.js                 ← dashboard logic (CRUD, import/export)
-└── assets/
-    ├── css/style.css          ← public site design system
-    ├── css/admin.css          ← dashboard design
-    ├── js/data.js               ← factory-default content (edit this to "publish")
-    ├── js/store.js               ← localStorage data layer
-    ├── js/script.js               ← reveals, theme toggle, scan-line, count-up
-    └── js/render.js                ← renders data.js/localStorage content into index.html
-```
+| Path | What it is |
+| --- | --- |
+| `src/App.tsx` | The public page |
+| `src/components/` | The LED sign, record transfer, project boxes and certificates |
+| `src/signPrograms.ts` | What the LED sign can show |
+| `src/styles.css` | Colours, type and layout, for day and night |
+| `src/admin/` | The editor |
+| `src/store.ts` | Loads the published content and any draft in this browser |

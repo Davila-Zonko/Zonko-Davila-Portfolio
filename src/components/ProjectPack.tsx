@@ -1,0 +1,112 @@
+import type { ReactNode } from 'react';
+import type { Project } from '../types';
+import { imageSrc, safeUrl } from '../store';
+
+interface Design {
+  look: string;
+  art: ReactNode;
+}
+
+/** Artwork for each medicine box, drawn on a 200 x 120 field. */
+const DESIGNS: Record<string, Design> = {
+  odontology: {
+    look: 'lilac',
+    art: (
+      <>
+        <circle className="a2" cx="142" cy="64" r="74" />
+        <path className="a1" d="M100 26C78 8 48 20 50 50C51 70 60 76 63 98C65 114 78 114 82 98C85 84 90 74 100 74C110 74 115 84 118 98C122 114 135 114 137 98C140 76 149 70 150 50C152 20 122 8 100 26Z" />
+        <path className="a3" d="M64 46C64 36 72 31 80 33" />
+      </>
+    ),
+  },
+  hospital: {
+    look: 'raspberry',
+    art: (
+      <>
+        <path className="a2" d="M0 72H200V120H0Z" />
+        <path className="a1" d="M78 0H122V38H160V82H122V120H78V82H40V38H78Z" />
+        <path className="a4" d="M40 60H78L90 34L108 88L120 60H160" />
+      </>
+    ),
+  },
+  waste: {
+    look: 'green',
+    art: (
+      <>
+        <path className="a2" d="M0 120C20 60 80 50 200 66V120Z" />
+        <path className="a1" d="M100 104C52 96 46 44 104 14C156 38 152 96 100 104Z" />
+        <path className="a4" d="M102 112C100 84 101 62 104 38M101 82L82 64M102 64L120 48" />
+      </>
+    ),
+  },
+  syncora: {
+    look: 'peach',
+    art: (
+      <>
+        <circle className="a2" cx="70" cy="60" r="48" />
+        <circle className="a1" cx="130" cy="60" r="48" />
+        <path className="a5" d="M100 22.500A48 48 0 0 1 100 97.500A48 48 0 0 1 100 22.500Z" />
+      </>
+    ),
+  },
+  docketflow: {
+    look: 'rose',
+    art: (
+      <>
+        <path className="a2" d="M28 40L108 18L132 104L52 126Z" />
+        <path className="a5" d="M58 22H140V120H58Z" />
+        <path className="a1" d="M84 10H146L170 34V120H84Z" />
+        <path className="a4" d="M102 56H150M102 74H150M102 92H132" />
+      </>
+    ),
+  },
+  marketi: {
+    look: 'berry',
+    art: (
+      <>
+        <path className="a1" d="M24 22H86L118 60L86 98H24Z" />
+        <path className="a2" d="M176 22H114L82 60L114 98H176Z" />
+        <path className="a5" d="M100 38.600L118 60L100 81.400L82 60Z" />
+        <circle className="a6" cx="42" cy="60" r="7" />
+        <circle className="a6" cx="158" cy="60" r="7" />
+      </>
+    ),
+  },
+};
+const LOOKS = ['lilac', 'raspberry', 'green', 'peach', 'rose', 'berry'];
+const capsule = (
+  <g transform="rotate(-28 100 60)">
+    <path className="a1" d="M100 30H60A30 30 0 0 0 60 90H100Z" />
+    <path className="a2" d="M100 30H140A30 30 0 0 1 140 90H100Z" />
+  </g>
+);
+
+function designFor(project: Project, index: number): Design {
+  const title = project.title.toLowerCase();
+  const key = Object.keys(DESIGNS).find(name => title.includes(name));
+  return key ? DESIGNS[key] : { look: LOOKS[index % LOOKS.length], art: capsule };
+}
+
+export function ProjectPack({ project, index }: { project: Project; index: number }) {
+  const { look, art } = designFor(project, index);
+  const url = safeUrl(project.githubUrl);
+  const box = (
+    <div className={`pack ${look}`}>
+      <div className="pack-top" />
+      <div className="pack-side" />
+      <div className="pack-front">
+        {project.image
+          ? <img src={imageSrc(project.image)} alt="" loading="lazy" />
+          : <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art}</svg>}
+        <h3>{project.title}</h3>
+        <p>{project.tags.join(', ')}</p>
+      </div>
+    </div>
+  );
+  return (
+    <li>
+      {url ? <a href={url} target="_blank" rel="noopener">{box}<span className="pack-text">{project.description} <b>View the code</b></span></a>
+        : <>{box}<span className="pack-text">{project.description}</span></>}
+    </li>
+  );
+}
