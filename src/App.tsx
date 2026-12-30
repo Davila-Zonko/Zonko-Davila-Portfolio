@@ -109,7 +109,7 @@ export function App() {
 
         <section className="about" id="about">
           <div className="about-top">
-            <h2>From pharmacy to software</h2>
+            <h2>From medicine to software</h2>
             <div className="about-text">
               {paragraphs.map(p => <p key={p}>{p}</p>)}
               <dl>

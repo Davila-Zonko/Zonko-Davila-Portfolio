@@ -152,7 +152,7 @@ export function PharmacySign() {
           <path className="sign-edge" d="M13 -1.4H32V13H46.4V32H32V46.4H13V32H-1.4V13H13Z" />
           <path className="sign-face" d="M13.4 -.6H31.6V13.4H45.6V31.6H31.6V45.6H13.4V31.6H-.6V13.4H13.4Z" />
         </svg>
-        <canvas ref={canvasRef} role="img" aria-label={`LED pharmacy cross showing ${showing}`} />
+        <canvas ref={canvasRef} role="img" aria-label={`LED medical cross showing ${showing}`} />
       </div>
       <div className="sign-controls">
         <div className="sign-programs" role="group" aria-label="Choose what the sign shows">
