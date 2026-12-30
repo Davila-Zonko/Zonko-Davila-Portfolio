@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Certificates } from './components/Certificates';
+import { Experience } from './components/Experience';
 import { PalmShadow } from './components/PalmShadow';
 import { PharmacySign } from './components/PharmacySign';
 import { ProjectPack } from './components/ProjectPack';
@@ -139,9 +140,8 @@ export function App() {
 
         <section className="about" id="about">
           <div className="about-top">
-            <h2>From medicine to software</h2>
-            <div className="about-text">
-              {paragraphs.map(p => <p key={p}>{p}</p>)}
+            <div className="about-facts">
+              <h2>From medicine to software</h2>
               <dl>
                 <div><dt>Based in</dt><dd>{s.location}</dd></div>
                 <div><dt>School</dt><dd>{s.school}</dd></div>
@@ -149,17 +149,13 @@ export function App() {
                 <div><dt>Languages</dt><dd>{s.languages}</dd></div>
               </dl>
             </div>
+            <div className="about-text">
+              {paragraphs.map(p => <p key={p}>{p}</p>)}
+            </div>
           </div>
+
           <h2 id="experience">Where I show up</h2>
-          <ol className="jobs">
-            {content.experience.map(job => (
-              <li key={job.id}>
-                <span>{job.dateLabel}</span>
-                <div><h3>{job.roleTitle}</h3><p>{job.organization}</p></div>
-                <p>{job.description}{job.tags.length > 0 && <small>{job.tags.join(', ')}</small>}</p>
-              </li>
-            ))}
-          </ol>
+          <Experience jobs={content.experience} />
         </section>
 
         {s.bookTitle && (
