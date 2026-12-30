@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { AppIcon, type App as AppName } from './components/AppIcon';
+import { Articles } from './components/Articles';
 import { Certificates } from './components/Certificates';
 import { ContactForm } from './components/ContactForm';
 import { CvDialog } from './components/CvDialog';
@@ -7,14 +8,15 @@ import { Experience } from './components/Experience';
 import { PalmShadow } from './components/PalmShadow';
 import { PharmacySign } from './components/PharmacySign';
 import { ProjectPack } from './components/ProjectPack';
+import { FRENCH, localize, t } from './i18n';
 import { imageSrc, loadContent, safeUrl } from './store';
 
 const NAV = [
-  ['top', 'Home'],
-  ['projects', 'Projects'],
-  ['skills', 'Skills'],
-  ['about', 'About'],
-  ['contact', 'Contact me'],
+  ['top', t.nav.top],
+  ['projects', t.nav.projects],
+  ['skills', t.nav.skills],
+  ['about', t.nav.about],
+  ['contact', t.nav.contact],
 ];
 
 /** The menu entry for the part of the page on screen. */
@@ -38,15 +40,15 @@ function useCurrentSection() {
 }
 
 function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState('Copy email');
+  const [label, setLabel] = useState(t.copy);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setLabel('Copied');
+      setLabel(t.copied);
     } catch {
-      setLabel('Could not copy');
+      setLabel(t.notCopied);
     }
-    setTimeout(() => setLabel('Copy email'), 2000);
+    setTimeout(() => setLabel(t.copy), 2000);
   };
   return <button type="button" className="copy" onClick={copy}><span aria-live="polite">{label}</span></button>;
 }
@@ -61,7 +63,7 @@ function ThemeToggle() {
     try { localStorage.setItem('gd-theme', next); } catch { /* storage can be blocked */ }
   };
   return (
-    <button type="button" className="theme" onClick={toggle} aria-label={dark ? 'Switch to day' : 'Switch to night'}>
+    <button type="button" className="theme" onClick={toggle} aria-label={dark ? t.toDay : t.toNight}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         {dark
           ? <><circle cx="12" cy="12" r="4.500" /><path d="M12 2V4.500M12 19.500V22M2 12H4.500M19.500 12H22M5 5L6.700 6.700M17.300 17.300L19 19M5 19L6.700 17.300M17.300 6.700L19 5" /></>
@@ -72,7 +74,7 @@ function ThemeToggle() {
 }
 
 export function App() {
-  const [content] = useState(loadContent);
+  const [content] = useState(() => localize(loadContent()));
   const [menu, setMenu] = useState(false);
   const current = useCurrentSection();
   const s = content.settings;
@@ -95,19 +97,20 @@ export function App() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main">{t.skip}</a>
       <header>
         <a className="brand" href="#top">{s.shortName}</a>
-        <nav id="menu" className={menu ? 'open' : ''} aria-label="Main">
+        <nav id="menu" className={menu ? 'open' : ''} aria-label={t.mainNav}>
           {NAV.map(([id, label]) => (
             <Fragment key={id}>
-              {id === 'contact' && <button type="button" onClick={openCv}>CV</button>}
+              {id === 'contact' && <button type="button" onClick={openCv}>{t.cv}</button>}
               <a href={`#${id}`} aria-current={current === id || undefined} onClick={() => setMenu(false)}>{label}</a>
             </Fragment>
           ))}
         </nav>
+        <a className="lang" href={import.meta.env.BASE_URL + (FRENCH ? '' : 'fr/')} lang={FRENCH ? 'en' : 'fr'} hrefLang={FRENCH ? 'en' : 'fr'} aria-label={t.otherLanguage}>{FRENCH ? 'EN' : 'FR'}</a>
         <ThemeToggle />
-        <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
+        <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? t.close : t.menu}</button>
       </header>
 
       <main id="main">
@@ -118,34 +121,49 @@ export function App() {
               <h1>{s.heroHeading}</h1>
               <p>{s.heroSubtitle}</p>
               <div className="actions">
-                <a className="button" href="#projects">See my work</a>
+                <a className="button" href="#projects">{t.seeWork}</a>
                 <span>{s.availability}</span>
               </div>
             </div>
             <div className="hero-show">
-              {s.heroPhoto && <img className="portrait" src={imageSrc(s.heroPhoto)} alt={`Portrait of ${s.fullName}`} width="718" height="1080" />}
+              {s.heroPhoto && <img className="portrait" src={imageSrc(s.heroPhoto)} alt={`${t.portrait} ${s.fullName}`} width="718" height="1080" />}
               <PharmacySign />
             </div>
           </div>
           <dl className="roles">
-            <div><dt>Student</dt><dd>{s.roleStudent}</dd></div>
-            <div><dt>Teacher</dt><dd>{s.roleTeacher}</dd></div>
-            <div><dt>IT engineer</dt><dd>{s.roleEngineer}</dd></div>
+            <div><dt>{t.student}</dt><dd>{s.roleStudent}</dd></div>
+            <div><dt>{t.teacher}</dt><dd>{s.roleTeacher}</dd></div>
+            <div><dt>{t.engineer}</dt><dd>{s.roleEngineer}</dd></div>
           </dl>
         </section>
 
         <section className="projects" id="projects">
           <div className="head">
-            <h2>What I've built</h2>
-            <p>Each one started with a specific problem.</p>
+            <h2>{t.built}</h2>
+            <p>{t.builtNote}</p>
           </div>
           <ul className="packs">{content.projects.map((project, i) => <ProjectPack key={project.id} project={project} index={i} />)}</ul>
-          {safeUrl(s.githubUrl) && <a className="more" href={`${s.githubUrl}?tab=repositories`} target="_blank" rel="noopener">See all {s.statRepos} repositories on GitHub</a>}
+          {safeUrl(s.githubUrl) && <a className="more" href={`${s.githubUrl}?tab=repositories`} target="_blank" rel="noopener">{t.allRepos(s.statRepos)}</a>}
         </section>
+
+        {content.steps.length > 0 && (
+          <section className="how" id="how">
+            <h2>{t.how}</h2>
+            <ol>
+              {content.steps.map(step => (
+                <li key={step.id}>
+                  <svg viewBox="0 0 1400 60" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M0 40H20L34 8L52 56L64 40H1400" /></svg>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <section className="skills" id="skills">
           <div className="head">
-            <h2>What I work with</h2>
+            <h2>{t.skills}</h2>
           </div>
           <ul className="blisters">
             {content.skillGroups.map((group, i) => (
@@ -160,12 +178,12 @@ export function App() {
         <section className="about" id="about">
           <div className="about-top">
             <div className="about-facts">
-              <h2>From medicine to software</h2>
+              <h2>{t.about}</h2>
               <dl>
-                <div><dt>Based in</dt><dd>{s.location}</dd></div>
-                <div><dt>School</dt><dd>{s.school}</dd></div>
-                <div><dt>Year</dt><dd>{s.level}</dd></div>
-                <div><dt>Languages</dt><dd>{s.languages}</dd></div>
+                <div><dt>{t.basedIn}</dt><dd>{s.location}</dd></div>
+                <div><dt>{t.school}</dt><dd>{s.school}</dd></div>
+                <div><dt>{t.year}</dt><dd>{s.level}</dd></div>
+                <div><dt>{t.languages}</dt><dd>{s.languages}</dd></div>
               </dl>
             </div>
             <div className="about-text">
@@ -173,25 +191,62 @@ export function App() {
             </div>
           </div>
 
-          <h2 id="experience">Where I show up</h2>
+          {content.now.length > 0 && (
+            <section className="today" aria-labelledby="now">
+              <h2 id="now">{t.now}</h2>
+              <p>{s.nowUpdated}</p>
+              <dl>{content.now.map(note => <div key={note.id}><dt>{note.title}</dt><dd>{note.text}</dd></div>)}</dl>
+            </section>
+          )}
+
+          <h2 id="experience">{t.experience}</h2>
           <Experience jobs={content.experience} />
         </section>
 
+        {content.lessons.length > 0 && (
+          <section className="lessons" id="lessons">
+            <div className="head">
+              <h2>{t.lessons}</h2>
+              <p>{t.lessonsNote}</p>
+            </div>
+            <ul>
+              {content.lessons.map(lesson => (
+                <li key={lesson.id}>
+                  <h3>{lesson.subject}</h3>
+                  <p>{lesson.question}</p>
+                  <details>
+                    <summary>{t.solution}</summary>
+                    <ol>{lesson.steps.map(step => <li key={step}>{step}</li>)}</ol>
+                    <strong>{lesson.answer}</strong>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {s.bookTitle && (
           <section className="book" id="writing">
-            {s.bookCover && <img src={imageSrc(s.bookCover)} alt={`Cover of ${s.bookTitle}`} loading="lazy" />}
+            {s.bookCover && <img src={imageSrc(s.bookCover)} alt={`${t.coverOf} ${s.bookTitle}`} loading="lazy" />}
             <div>
               <h2>{s.bookTitle}</h2>
               <p>{s.bookText}</p>
-              {safeUrl(s.bookUrl) && <a className="button" href={s.bookUrl} target="_blank" rel="noopener">Read it on the Internet Archive</a>}
+              {safeUrl(s.bookUrl) && <a className="button" href={s.bookUrl} target="_blank" rel="noopener">{t.readBook}</a>}
             </div>
+          </section>
+        )}
+
+        {content.articles.length > 0 && (
+          <section className="articles" id="articles">
+            <h2>{t.articles}</h2>
+            <Articles items={content.articles} />
           </section>
         )}
 
         <section className="certificates" id="certificates">
           <div className="head">
-            <h2>Certificates</h2>
-            <p>Select one to read it.</p>
+            <h2>{t.certificates}</h2>
+            <p>{t.certificatesNote}</p>
           </div>
           <Certificates items={content.certifications} />
         </section>
@@ -200,7 +255,7 @@ export function App() {
       <footer id="contact">
         <div className="foot">
           <div>
-            <h2>Have a project, a class or an internship in mind?</h2>
+            <h2>{t.contact}</h2>
             <ul className="apps">
               {apps.map(([app, label, url]) => (
                 <li key={app}>
@@ -217,7 +272,7 @@ export function App() {
         </div>
         <p className="fine">
           <span>© {new Date().getFullYear()} {s.fullName}, Yaoundé</span>
-          <a href="#top">Back to top</a>
+          <a href="#top">{t.top}</a>
         </p>
       </footer>
       <CvDialog dialog={cv} name={s.fullName} />

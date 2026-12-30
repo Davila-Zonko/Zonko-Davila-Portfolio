@@ -1,6 +1,6 @@
 import type { Settings } from '../types';
 
-export type Kind = 'text' | 'long' | 'image' | 'tags' | 'url' | 'email';
+export type Kind = 'text' | 'long' | 'image' | 'tags' | 'lines' | 'url' | 'email';
 export interface Field {
   key: string;
   label: string;
@@ -35,6 +35,7 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
       { key: 'level', label: 'Year' },
       { key: 'languages', label: 'Languages' },
       { key: 'statRepos', label: 'Number of GitHub repositories' },
+      { key: 'nowUpdated', label: 'Date shown in the Now panel' },
     ],
   },
   {
@@ -60,7 +61,7 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
 ];
 
 export interface CollectionSpec {
-  key: 'experience' | 'projects' | 'certifications' | 'skillGroups';
+  key: 'experience' | 'projects' | 'certifications' | 'skillGroups' | 'steps' | 'now' | 'articles' | 'lessons';
   title: string;
   singular: string;
   prefix: string;
@@ -105,6 +106,37 @@ export const COLLECTIONS: CollectionSpec[] = [
       { key: 'title', label: 'Title', required: true },
       { key: 'issuedPeriod', label: 'Issued by and date' },
       { key: 'image', label: 'Picture of the certificate', kind: 'image' },
+    ],
+  },
+  {
+    key: 'steps', title: 'How I work', singular: 'step', prefix: 'step', detail: 'text',
+    fields: [
+      { key: 'title', label: 'Title', required: true },
+      { key: 'text', label: 'Text', kind: 'long' },
+    ],
+  },
+  {
+    key: 'now', title: 'Now', singular: 'line', prefix: 'now', detail: 'text',
+    fields: [
+      { key: 'title', label: 'Title', required: true },
+      { key: 'text', label: 'Text', kind: 'long' },
+    ],
+  },
+  {
+    key: 'lessons', title: 'Exercises', singular: 'exercise', prefix: 'les', detail: 'question',
+    fields: [
+      { key: 'subject', label: 'Subject', required: true },
+      { key: 'question', label: 'Question', kind: 'long' },
+      { key: 'steps', label: 'Solution, one step per line', kind: 'lines' },
+      { key: 'answer', label: 'Answer' },
+    ],
+  },
+  {
+    key: 'articles', title: 'Articles', singular: 'article', prefix: 'art', detail: 'summary',
+    fields: [
+      { key: 'title', label: 'Title', required: true },
+      { key: 'summary', label: 'Summary', kind: 'long' },
+      { key: 'paragraphs', label: 'Article, one paragraph per line', kind: 'lines' },
     ],
   },
 ];

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "settings": {
     "fullName": "Zonko Mbianda Grace Davila",
     "shortName": "Davila Zonko",
@@ -28,8 +28,48 @@
     "bookCover": "behind-the-silence.webp",
     "phone1": "+237 654 06 80 30",
     "phone2": "+237 622 17 61 03",
-    "whatsapp": "+237 654 06 80 30"
+    "whatsapp": "+237 654 06 80 30",
+    "nowUpdated": "December 2026"
   },
+  "steps": [
+    {
+      "id": "step-1",
+      "title": "Understand",
+      "text": "I start with the people who have the problem: what they do today, and where it goes wrong."
+    },
+    {
+      "id": "step-2",
+      "title": "Model",
+      "text": "I draw the system in UML or MERISE first, so mistakes show up on paper and not in the code."
+    },
+    {
+      "id": "step-3",
+      "title": "Build",
+      "text": "I build the database, the server and the screens, and I test each part as it is added."
+    },
+    {
+      "id": "step-4",
+      "title": "Explain",
+      "text": "I am a teacher too. A project is finished when the people who use it understand it."
+    }
+  ],
+  "now": [
+    {
+      "id": "now-1",
+      "title": "Learning",
+      "text": "Data science, analytics and database administration, during Level 3 at IAI Cameroun."
+    },
+    {
+      "id": "now-2",
+      "title": "Working",
+      "text": "Teaching at HI-MED and building digital tools for the Oral Health Community Alliance."
+    },
+    {
+      "id": "now-3",
+      "title": "Open to",
+      "text": "Internships and collaborations in software, data and health technology."
+    }
+  ],
   "experience": [
     {
       "id": "exp-2",
@@ -200,6 +240,23 @@
       "githubUrl": "https://github.com/Davila-Zonko/HomeoTrace",
       "tags": [
         "Python"
+      ],
+      "problem": "A single reading says little. What matters with blood pressure and blood glucose is how they change, and that is hard to see on paper.",
+      "part": "I built it in Python with a local SQLite database, and gave patients, doctors, specialists, lab technicians and administrators separate access.",
+      "result": "A working academic prototype. It is not a medical device and it does not diagnose.",
+      "screens": [
+        {
+          "image": "screens/homeotrace-patient.webp",
+          "caption": "What a patient sees after signing in. The patient is fictional."
+        },
+        {
+          "image": "screens/homeotrace-trends.webp",
+          "caption": "A doctor follows blood pressure over 90 days."
+        },
+        {
+          "image": "screens/homeotrace-records.webp",
+          "caption": "Medical records, prescriptions and lab results on one page."
+        }
       ]
     },
     {
@@ -221,6 +278,19 @@
       "tags": [
         "HTML/CSS",
         "PHP"
+      ],
+      "problem": "When patient files, appointments and staff lists are kept in separate places, they are slow to search and easy to lose.",
+      "part": "I built the pages in HTML, CSS and JavaScript, with a PHP server and a MySQL database.",
+      "result": "One system for patients, doctors, appointments, medical records and reports.",
+      "screens": [
+        {
+          "image": "screens/medicore-appointments.webp",
+          "caption": "Booking and following appointments. All the names are fictional."
+        },
+        {
+          "image": "screens/medicore-dashboard.webp",
+          "caption": "The day at a glance for the administrator."
+        }
       ]
     },
     {
@@ -232,6 +302,19 @@
       "tags": [
         "PHP",
         "MySQL"
+      ],
+      "problem": "It is hard to recycle more when you do not know how much you throw away, or what it is made of.",
+      "part": "I planned it as 23 user stories across 6 epics, then built it with PHP and MySQL.",
+      "result": "An app where people log their waste, follow their recycling rate and book a pickup.",
+      "screens": [
+        {
+          "image": "screens/ecotrack-dashboard.webp",
+          "caption": "The dashboard, with sample data: total waste, recycling rate and the week so far."
+        },
+        {
+          "image": "screens/ecotrack-analytics.webp",
+          "caption": "Trends over any period, with an export to CSV."
+        }
       ]
     },
     {
@@ -264,8 +347,93 @@
       "githubUrl": "https://github.com/Davila-Zonko/Marketi-Website",
       "tags": [
         "JavaScript",
-        "GSAP"
+        "React"
+      ],
+      "problem": "People who would rather swap an item than pay for one have few places to do it.",
+      "part": "I built the interface and the animations, with a team of young Cameroonians.",
+      "result": "A site to browse, sell, swap and send messages, shown here with sample listings.",
+      "screens": [
+        {
+          "image": "screens/marketi-home.webp",
+          "caption": "The home page."
+        },
+        {
+          "image": "screens/marketi-browse.webp",
+          "caption": "Browsing by category."
+        },
+        {
+          "image": "screens/marketi-account.webp",
+          "caption": "A member’s account, with reward points and listings."
+        }
       ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-1",
+      "title": "Why hospitals need to share records",
+      "summary": "What is lost when a patient changes hospital and the file stays behind.",
+      "paragraphs": [
+        "When a patient moves from one hospital to another, the person travels but the information often does not. The file stays in a cabinet or in a computer the next doctor cannot open.",
+        "The new team then has to start again. They ask the family what medicine was given, when it was given and what the last tests said. A tired relative, in the middle of an emergency, becomes the medical record. Tests may be repeated, which costs time and money.",
+        "Connecting hospitals sounds like a problem of cables and servers. The harder question is trust. Who may see this record? Who opened it yesterday? How does the patient know?",
+        "That is why SynapseCare gives each role its own access rights and encrypts the records. A record that travels fast but can be read by anyone is not progress.",
+        "Technology will not replace a good doctor. It can make sure that the next doctor does not begin with an empty page."
+      ]
+    },
+    {
+      "id": "art-2",
+      "title": "Draw it before you code it",
+      "summary": "Why an hour with UML or MERISE saves days of rewriting.",
+      "paragraphs": [
+        "Many students want to open the code editor in the first five minutes. I understand it: code moves, and a diagram does not. But most of the bugs that hurt are not typing mistakes. They are misunderstandings.",
+        "Take a simple sentence: a patient has a doctor. Only one doctor, or several? Can the doctor change? What happens to old appointments when that doctor leaves? The sentence sounds clear until you try to draw it.",
+        "A MERISE data model or a UML class diagram forces you to answer. You must write one or many on each line. If you do not know, you have found a question for your client, and you have found it before building the wrong table.",
+        "The diagram does not need to be beautiful. It needs to be read by someone else. If a classmate can look at it and explain your system back to you, you are ready to code.",
+        "I teach science as well, and it is the same rule there. Draw the problem first. Half of the solution is usually already in the drawing."
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "les-1",
+      "subject": "Mathematics",
+      "question": "A tank is being filled. Its volume in litres after t minutes is V(t) = 2t² + 3t. How fast is it filling at t = 5?",
+      "steps": [
+        "The filling rate is the derivative of the volume: V′⁠(t) = 4t + 3.",
+        "At t = 5, V′⁠(5) = 4 × 5 + 3 = 23."
+      ],
+      "answer": "23 litres per minute"
+    },
+    {
+      "id": "les-2",
+      "subject": "Physics",
+      "question": "A 1200 kg ambulance goes from rest to 20 m/s in 8 s at constant acceleration. What net force acts on it?",
+      "steps": [
+        "Acceleration: a = Δv ÷ Δt = 20 ÷ 8 = 2.5 m/s².",
+        "Second law of Newton: F = ma = 1200 × 2.5."
+      ],
+      "answer": "3000 N"
+    },
+    {
+      "id": "les-3",
+      "subject": "Chemistry",
+      "question": "What is the pH of a 0.01 mol/L solution of hydrochloric acid at 25 °C?",
+      "steps": [
+        "HCl is a strong acid, so it separates completely: [H⁺] = 0.01 = 10⁻² mol/L.",
+        "pH = −log[H⁺] = −log(10⁻²)."
+      ],
+      "answer": "pH = 2"
+    },
+    {
+      "id": "les-4",
+      "subject": "Biology",
+      "question": "Both parents carry one sickle cell gene (genotype AS). What is the chance that a child has sickle cell disease (SS)?",
+      "steps": [
+        "Each parent passes on A or S, each with a chance of 1 in 2.",
+        "The four equally likely results are AA, AS, AS and SS. Only one of them is SS."
+      ],
+      "answer": "1 in 4, or 25%, for each child"
     }
   ],
   "certifications": [

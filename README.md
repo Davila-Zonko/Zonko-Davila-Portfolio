@@ -1,6 +1,6 @@
 # Davila Zonko, portfolio
 
-A React and TypeScript site built with Vite. It has two pages: the public site at `/` and a content editor at `/admin/`.
+A React and TypeScript site built with Vite. It has three pages: the public site at `/`, its French version at `/fr/` and a content editor at `/admin/`.
 
 ## Run it
 
@@ -15,7 +15,7 @@ npm run dev
 
 ## Change the content
 
-All text, links and lists live in `src/content.json`. Pictures live in `public/`.
+All text, links and lists live in `src/content.json`. The French text is in `src/content.fr.json`, matched by `id`, and the labels of both languages are in `src/i18n.ts`. Anything without a translation shows in English. Pictures live in `public/`.
 
 You can edit the file directly, or use the editor:
 

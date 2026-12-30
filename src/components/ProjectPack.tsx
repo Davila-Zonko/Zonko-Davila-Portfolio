@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import type { Project } from '../types';
 import { imageSrc, safeUrl } from '../store';
+import { t } from '../i18n';
 
 interface Design {
   look: string;
@@ -131,17 +132,17 @@ export function ProjectPack({ project, index }: { project: Project; index: numbe
     </div>
   );
   if (screens.length > 0) {
-    const story = [['The problem', project.problem], ['What I did', project.part], ['The result', project.result]].filter(([, text]) => text);
+    const story = [[t.problem, project.problem], [t.part, project.part], [t.result, project.result]].filter(([, text]) => text);
     return (
       <li className="has-screens">
         {box}
         <span className="pack-text">{project.description}</span>
-        <button type="button" className="see" onClick={open}>See the project</button>
-        {url && <a className="code" href={url} target="_blank" rel="noopener">View the code</a>}
+        <button type="button" className="see" onClick={open}>{t.seeProject}</button>
+        {url && <a className="code" href={url} target="_blank" rel="noopener">{t.viewCode}</a>}
         <dialog ref={dialog} className="screens" aria-label={project.title} onClick={e => e.target === dialog.current && dialog.current.close()}>
           <header>
             <h3>{project.title}</h3>
-            <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+            <button type="button" onClick={() => dialog.current?.close()}>{t.close}</button>
           </header>
           {story.length > 0 && <dl>{story.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
           {screens.map(screen => (
@@ -156,7 +157,7 @@ export function ProjectPack({ project, index }: { project: Project; index: numbe
   }
   return (
     <li>
-      {url ? <a href={url} target="_blank" rel="noopener">{box}<span className="pack-text">{project.description} <b>View the code</b></span></a>
+      {url ? <a href={url} target="_blank" rel="noopener">{box}<span className="pack-text">{project.description} <b>{t.viewCode}</b></span></a>
         : <>{box}<span className="pack-text">{project.description}</span></>}
     </li>
   );

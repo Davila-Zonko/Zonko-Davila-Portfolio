@@ -1,0 +1,265 @@
+{
+  "settings": {
+    "availability": "Ouverte aux stages et aux collaborations",
+    "heroHeading": "Construire là où la santé, l’éducation et le code se rencontrent.",
+    "heroSubtitle": "Je suis Zonko Mbianda Grace Davila, étudiante en génie logiciel à Yaoundé, avec une base en médecine. Je construis des systèmes que les hôpitaux, les enseignants et les communautés peuvent vraiment utiliser.",
+    "roleStudent": "Génie logiciel, IAI Cameroun",
+    "roleTeacher": "HI-MED, centre de préparation aux concours",
+    "roleEngineer": "Oral Health Community Alliance",
+    "location": "Yaoundé, Cameroun",
+    "school": "IAI Cameroun (Institut Africain d’Informatique)",
+    "level": "Niveau 3, génie logiciel",
+    "languages": "Français et anglais courants, allemand intermédiaire",
+    "aboutParagraph1": "Je suis venue au logiciel par la médecine, et j’en ai gardé les réflexes : mesurer avec soin, tout étiqueter et penser à la personne qui est au bout.",
+    "aboutParagraph2": "La plupart de mes projets partent d’un problème que j’ai vu au Cameroun, souvent dans la santé. Je le modélise d’abord, avec UML ou MERISE, puis je le construis. Je consacre de plus en plus de temps à la science des données, à l’analyse et aux bases de données.",
+    "aboutParagraph3": "Enseigner est le métier de mes rêves. À HI-MED, j’aide les élèves à préparer les concours d’entrée en médecine et en ingénierie en mathématiques, physique, chimie et biologie. Expliquer jusqu’au déclic a fait de moi une meilleure ingénieure.",
+    "nowUpdated": "Décembre 2026",
+    "bookText": "J’écris aussi. Mon livre, en anglais, parle de la dépression : ses signes cachés, ce que l’on ressent de l’intérieur et ses effets sur les proches. Il s’adresse à ceux qui la vivent et à ceux qui veulent comprendre une personne qu’ils aiment."
+  },
+  "steps": {
+    "step-1": {
+      "title": "Comprendre",
+      "text": "Je pars des personnes qui ont le problème : ce qu’elles font aujourd’hui et l’endroit où cela bloque."
+    },
+    "step-2": {
+      "title": "Modéliser",
+      "text": "Je dessine d’abord le système en UML ou en MERISE, pour voir les erreurs sur le papier et non dans le code."
+    },
+    "step-3": {
+      "title": "Construire",
+      "text": "Je construis la base de données, le serveur et les écrans, et je teste chaque partie au fur et à mesure."
+    },
+    "step-4": {
+      "title": "Expliquer",
+      "text": "Je suis aussi enseignante. Un projet est terminé quand ceux qui l’utilisent le comprennent."
+    }
+  },
+  "now": {
+    "now-1": {
+      "title": "J’apprends",
+      "text": "La science des données, l’analyse et l’administration de bases de données, en niveau 3 à l’IAI Cameroun."
+    },
+    "now-2": {
+      "title": "Je travaille",
+      "text": "J’enseigne à HI-MED et je crée des outils numériques pour l’Oral Health Community Alliance."
+    },
+    "now-3": {
+      "title": "Je suis ouverte",
+      "text": "Aux stages et aux collaborations en logiciel, en données et en santé numérique."
+    }
+  },
+  "experience": {
+    "exp-2": {
+      "roleTitle": "Enseignante",
+      "dateLabel": "Depuis 2024",
+      "description": "J’enseigne les mathématiques, la physique, la chimie et la biologie aux élèves qui préparent les concours d’entrée en médecine et en ingénierie. HI-MED m’a remis son certificat d’excellence en enseignement en octobre 2025."
+    },
+    "exp-1": {
+      "roleTitle": "Ingénieure informatique",
+      "dateLabel": "Depuis janvier 2026",
+      "description": "Je conçois et je réalise les sites web, les applications et les affiches des actions communautaires de l’OHCA, y compris les supports des journées de sensibilisation à la santé."
+    },
+    "exp-3": {
+      "roleTitle": "Stage professionnel, 2e année",
+      "dateLabel": "Juillet à septembre 2026",
+      "description": "J’y ai conçu et réalisé SynapseCare, et j’ai dirigé la modélisation UML, le design de l’interface et la documentation académique."
+    },
+    "exp-6": {
+      "roleTitle": "Stage académique, 1re année",
+      "dateLabel": "Août à septembre 2025",
+      "description": "J’ai travaillé sur Mira, en interrogeant sa base de données, et j’ai pratiqué le développement web et la gestion de bases de données."
+    },
+    "exp-4": {
+      "roleTitle": "Développeuse frontend, Marketi",
+      "organization": "Projet d’entreprise avec une équipe de jeunes Camerounais",
+      "description": "J’ai réalisé l’interface et les animations d’une place de marché d’occasion avec échange d’articles (troc), messagerie et récompenses."
+    },
+    "exp-5": {
+      "dateLabel": "Projet étudiant",
+      "description": "Epsilon est une application créée par mon groupe pour partager les cours avec les étudiants qui passent du niveau 2 au niveau 3. J’ai géré ses pages, rédigé ses annonces et tenu ses utilisateurs informés."
+    }
+  },
+  "skillGroups": {
+    "sg-1": {
+      "title": "Langages"
+    },
+    "sg-2": {
+      "title": "Web et mobile"
+    },
+    "sg-3": {
+      "title": "Bases de données"
+    },
+    "sg-4": {
+      "title": "Données",
+      "items": [
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Keras",
+        "Analyse de données"
+      ]
+    },
+    "sg-5": {
+      "title": "Analyse et conception"
+    },
+    "sg-6": {
+      "title": "Infrastructure et sécurité",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "OAuth2 / JWT",
+        "Sécurité réseau",
+        "Juniper SRX"
+      ]
+    }
+  },
+  "projects": {
+    "proj-7": {
+      "description": "Permet aux hôpitaux d’échanger les dossiers des patients en toute sécurité, avec rendez-vous, téléconsultation et assistant de santé par IA. Ma soutenance finale a obtenu 19,5/20.",
+      "problem": "Chaque hôpital garde en général ses propres dossiers, et des informations importantes peuvent se perdre lorsqu’un patient est transféré.",
+      "part": "J’ai modélisé le système en UML, conçu l’interface et tout développé avec React, Node.js, TypeScript, Fastify et PostgreSQL. Il utilise le chiffrement AES-256 et donne à chaque rôle ses propres droits d’accès.",
+      "result": "19,5/20 à ma soutenance finale en octobre 2026.",
+      "captions": [
+        "Le dossier médical d’un patient, partagé entre hôpitaux connectés. Les noms sont masqués.",
+        "Synapse AI répond aux questions de santé sans accéder aux dossiers des patients.",
+        "La page de connexion des patients et du personnel hospitalier."
+      ]
+    },
+    "proj-8": {
+      "description": "Un prototype de bureau qui enregistre la tension artérielle et la glycémie, et montre leur évolution dans le temps.",
+      "problem": "Une seule mesure ne dit pas grand-chose. Pour la tension et la glycémie, c’est l’évolution qui compte, et elle se voit mal sur le papier.",
+      "part": "Je l’ai construit en Python avec une base SQLite locale, et des accès séparés pour les patients, les médecins, les spécialistes, les laborantins et les administrateurs.",
+      "result": "Un prototype académique fonctionnel. Ce n’est pas un dispositif médical et il ne pose pas de diagnostic.",
+      "captions": [
+        "Ce que voit un patient après connexion. Le patient est fictif.",
+        "Un médecin suit la tension artérielle sur 90 jours.",
+        "Dossiers, ordonnances et résultats de laboratoire sur une seule page."
+      ]
+    },
+    "proj-1": {
+      "description": "Aide les dentistes à gérer leur emploi du temps et les rendez-vous de leurs patients."
+    },
+    "proj-2": {
+      "title": "Hospital Management",
+      "description": "Couvre les dossiers et la gestion de base dont un établissement de santé a besoin pour passer au numérique.",
+      "problem": "Quand les dossiers, les rendez-vous et la liste du personnel sont rangés à des endroits différents, on perd du temps à chercher et on perd des informations.",
+      "part": "J’ai construit les pages en HTML, CSS et JavaScript, avec un serveur PHP et une base de données MySQL.",
+      "result": "Un seul système pour les patients, les médecins, les rendez-vous, les dossiers médicaux et les rapports.",
+      "captions": [
+        "La prise et le suivi des rendez-vous. Tous les noms sont fictifs.",
+        "La journée en un coup d’œil pour l’administrateur."
+      ]
+    },
+    "proj-3": {
+      "description": "Suit et gère la collecte des déchets, avec 23 récits utilisateurs répartis en 6 épopées.",
+      "problem": "Il est difficile de recycler davantage quand on ne sait pas combien on jette, ni de quoi nos déchets sont faits.",
+      "part": "Je l’ai planifiée en 23 récits utilisateurs répartis en 6 épopées, puis construite avec PHP et MySQL.",
+      "result": "Une application pour noter ses déchets, suivre son taux de recyclage et réserver une collecte.",
+      "captions": [
+        "Le tableau de bord, avec des données d’exemple : total des déchets, taux de recyclage et semaine en cours.",
+        "Les tendances sur la période choisie, avec un export en CSV."
+      ]
+    },
+    "proj-4": {
+      "description": "Une application Android qui garde les données cohérentes même hors connexion."
+    },
+    "proj-5": {
+      "description": "Une gestion de documents où chaque modification apparaît en direct pour tout le monde."
+    },
+    "proj-6": {
+      "description": "Le site d’une place de marché d’occasion avec échange, messagerie et récompenses.",
+      "problem": "Ceux qui préfèrent échanger un objet plutôt que l’acheter ont peu d’endroits pour le faire.",
+      "part": "J’ai réalisé l’interface et les animations, avec une équipe de jeunes Camerounais.",
+      "result": "Un site pour parcourir, vendre, échanger et envoyer des messages, présenté ici avec des annonces d’exemple.",
+      "captions": [
+        "La page d’accueil.",
+        "La recherche par catégorie.",
+        "Le compte d’un membre, avec ses points et ses annonces."
+      ]
+    }
+  },
+  "certifications": {
+    "cert-5": {
+      "title": "Certificat d’excellence en enseignement",
+      "issuedPeriod": "HI-MED, octobre 2025"
+    },
+    "cert-6": {
+      "title": "Certificat de premiers secours",
+      "issuedPeriod": "Croix-Rouge camerounaise, avril 2023"
+    },
+    "cert-1": {
+      "title": "Certification Google Analytics",
+      "issuedPeriod": "Google, août 2025 à août 2026"
+    },
+    "cert-7": {
+      "title": "Formation en analyse de données"
+    },
+    "cert-3": {
+      "issuedPeriod": "Blockchain Council, avril 2025"
+    },
+    "cert-4": {
+      "issuedPeriod": "Simplilearn SkillUp, décembre 2024"
+    }
+  },
+  "articles": {
+    "art-1": {
+      "title": "Pourquoi les hôpitaux doivent partager leurs dossiers",
+      "summary": "Ce qui se perd quand un patient change d’hôpital et que son dossier reste sur place.",
+      "paragraphs": [
+        "Quand un patient passe d’un hôpital à un autre, la personne voyage, mais souvent l’information ne suit pas. Le dossier reste dans une armoire, ou dans un ordinateur que le médecin suivant ne peut pas ouvrir.",
+        "La nouvelle équipe doit alors tout reprendre. Elle demande à la famille quel médicament a été donné, à quel moment, et ce que disaient les derniers examens. Un proche épuisé, en pleine urgence, devient le dossier médical. Des examens sont parfois refaits, ce qui coûte du temps et de l’argent.",
+        "Relier des hôpitaux ressemble à un problème de câbles et de serveurs. La question la plus difficile est celle de la confiance. Qui peut voir ce dossier ? Qui l’a ouvert hier ? Comment le patient le sait-il ?",
+        "C’est pourquoi SynapseCare donne à chaque rôle ses propres droits d’accès et chiffre les dossiers. Un dossier qui circule vite mais que tout le monde peut lire n’est pas un progrès.",
+        "La technologie ne remplacera pas un bon médecin. Elle peut faire en sorte que le suivant ne commence pas avec une page blanche."
+      ]
+    },
+    "art-2": {
+      "title": "Dessinez avant de coder",
+      "summary": "Pourquoi une heure d’UML ou de MERISE évite des jours de réécriture.",
+      "paragraphs": [
+        "Beaucoup d’étudiants veulent ouvrir l’éditeur de code dans les cinq premières minutes. Je les comprends : le code bouge, un diagramme non. Mais les bugs qui font le plus mal ne sont pas des fautes de frappe. Ce sont des malentendus.",
+        "Prenons une phrase simple : un patient a un médecin. Un seul, ou plusieurs ? Peut-il en changer ? Que deviennent les anciens rendez-vous quand ce médecin s’en va ? La phrase semble claire jusqu’au moment où l’on essaie de la dessiner.",
+        "Un modèle de données MERISE ou un diagramme de classes UML vous oblige à répondre. Sur chaque lien, il faut écrire un ou plusieurs. Si vous ne savez pas, vous avez trouvé une question à poser à votre client, et vous l’avez trouvée avant de créer la mauvaise table.",
+        "Le diagramme n’a pas besoin d’être beau. Il doit pouvoir être lu par quelqu’un d’autre. Si un camarade le regarde et vous réexplique votre système, vous êtes prêt à coder.",
+        "J’enseigne aussi les sciences, et la règle est la même. Dessinez d’abord le problème. La moitié de la solution est souvent déjà dans le dessin."
+      ]
+    }
+  },
+  "lessons": {
+    "les-1": {
+      "subject": "Mathématiques",
+      "question": "On remplit une cuve. Son volume en litres après t minutes est V(t) = 2t² + 3t. À quelle vitesse se remplit-elle à t = 5 ?",
+      "steps": [
+        "Le débit est la dérivée du volume : V′⁠(t) = 4t + 3.",
+        "À t = 5, V′⁠(5) = 4 × 5 + 3 = 23."
+      ],
+      "answer": "23 litres par minute"
+    },
+    "les-2": {
+      "subject": "Physique",
+      "question": "Une ambulance de 1200 kg passe de l’arrêt à 20 m/s en 8 s, avec une accélération constante. Quelle force résultante agit sur elle ?",
+      "steps": [
+        "Accélération : a = Δv ÷ Δt = 20 ÷ 8 = 2,5 m/s².",
+        "Deuxième loi de Newton : F = ma = 1200 × 2,5."
+      ],
+      "answer": "3000 N"
+    },
+    "les-3": {
+      "subject": "Chimie",
+      "question": "Quel est le pH d’une solution d’acide chlorhydrique à 0,01 mol/L à 25 °C ?",
+      "steps": [
+        "HCl est un acide fort, donc il se dissocie totalement : [H⁺] = 0,01 = 10⁻² mol/L.",
+        "pH = −log[H⁺] = −log(10⁻²)."
+      ]
+    },
+    "les-4": {
+      "subject": "Biologie",
+      "question": "Les deux parents portent un gène de la drépanocytose (génotype AS). Quelle est la probabilité qu’un enfant soit drépanocytaire (SS) ?",
+      "steps": [
+        "Chaque parent transmet A ou S, avec une chance sur deux pour chacun.",
+        "Les quatre résultats, également probables, sont AA, AS, AS et SS. Un seul est SS."
+      ],
+      "answer": "1 sur 4, soit 25 %, pour chaque enfant"
+    }
+  }
+}

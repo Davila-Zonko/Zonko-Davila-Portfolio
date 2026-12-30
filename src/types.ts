@@ -27,6 +27,7 @@ export interface Settings {
   phone2: string;
   whatsapp: string;
   statRepos: string;
+  nowUpdated: string;
 }
 
 export interface Experience {
@@ -70,6 +71,28 @@ export interface Certification {
   image: string;
 }
 
+/** A short titled text: a step of how I work, or a line of the Now panel. */
+export interface Note {
+  id: string;
+  title: string;
+  text: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  summary: string;
+  paragraphs: string[];
+}
+
+export interface Lesson {
+  id: string;
+  subject: string;
+  question: string;
+  steps: string[];
+  answer: string;
+}
+
 export interface Content {
   /** Goes up by one with every publish, so an older browser draft never hides newer content. */
   version: number;
@@ -78,4 +101,8 @@ export interface Content {
   skillGroups: SkillGroup[];
   projects: Project[];
   certifications: Certification[];
+  steps: Note[];
+  now: Note[];
+  articles: Article[];
+  lessons: Lesson[];
 }

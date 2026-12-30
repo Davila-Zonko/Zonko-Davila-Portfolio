@@ -156,10 +156,10 @@ export function message(text: string): Program {
 }
 
 export const PROGRAMS = {
-  care: { label: 'Care', describe: 'a heartbeat trace', make: (): Program => care },
-  teach: { label: 'Teach', describe: 'formulas scrolling past', make: teach },
-  code: { label: 'Code', describe: 'a closing tag with falling bits', make: code },
-  time: { label: 'Yaoundé time', describe: 'the current time in Yaoundé', make: clock },
+  care: { make: (): Program => care },
+  teach: { make: teach },
+  code: { make: code },
+  time: { make: clock },
 };
 export type ProgramName = keyof typeof PROGRAMS;
 export const PROGRAM_NAMES = Object.keys(PROGRAMS) as ProgramName[];

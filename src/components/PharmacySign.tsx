@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { LEDS, PROGRAMS, PROGRAM_NAMES, SIZE, message, type Program, type ProgramName } from '../signPrograms';
+import { t } from '../i18n';
 
 const LEVELS = 14;
 const FRAME_MS = 1000 / 30;
@@ -144,7 +145,7 @@ export function PharmacySign() {
     setActive('message');
   };
 
-  const showing = active === 'message' ? `the words ${written}` : PROGRAMS[active].describe;
+  const showing = active === 'message' ? `${t.sign.words} ${written}` : t.sign[active][1];
   return (
     <div className="sign">
       <div className="sign-body">
@@ -152,19 +153,19 @@ export function PharmacySign() {
           <path className="sign-edge" d="M13 -1.4H32V13H46.4V32H32V46.4H13V32H-1.4V13H13Z" />
           <path className="sign-face" d="M13.4 -.6H31.6V13.4H45.6V31.6H31.6V45.6H13.4V31.6H-.6V13.4H13.4Z" />
         </svg>
-        <canvas ref={canvasRef} role="img" aria-label={`LED medical cross showing ${showing}`} />
+        <canvas ref={canvasRef} role="img" aria-label={`${t.sign.showing} ${showing}`} />
       </div>
       <div className="sign-controls">
-        <div className="sign-programs" role="group" aria-label="Choose what the sign shows">
+        <div className="sign-programs" role="group" aria-label={t.sign.choose}>
           {PROGRAM_NAMES.map(name => (
             <button key={name} type="button" aria-pressed={active === name} onClick={() => pick(name)}>
-              {PROGRAMS[name].label}
+              {t.sign[name][0]}
             </button>
           ))}
         </div>
         <form onSubmit={write}>
-          <input id="sign-text" value={draft} onChange={e => setDraft(e.target.value)} maxLength={40} placeholder="Write on the sign" aria-label="Write on the sign" autoComplete="off" />
-          <button type="submit">Light it up</button>
+          <input id="sign-text" value={draft} onChange={e => setDraft(e.target.value)} maxLength={40} placeholder={t.sign.write} aria-label={t.sign.write} autoComplete="off" />
+          <button type="submit">{t.sign.light}</button>
         </form>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import type { Experience as Job } from '../types';
 
 const CROSS = 'M34 4H66V34H96V66H66V96H34V66H4V34H34Z';
-const isCurrent = (job: Job) => /\b(present|current|now)\b/i.test(job.dateLabel);
+const isCurrent = (job: Job) => /\b(present|current|now|depuis)\b/i.test(job.dateLabel);
 
 /** Current roles as cards with a lit cross, then earlier ones along a timeline. */
 export function Experience({ jobs }: { jobs: Job[] }) {

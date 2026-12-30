@@ -27,8 +27,9 @@ function download(name: string, content: Content) {
 
 function FieldInput({ field, scope, value, onChange, onError }: { field: Field; scope: string; value: Value; onChange: (value: Value) => void; onError: (message: string) => void }) {
   const id = `${scope}-${field.key}`;
-  // Comma lists keep the raw text while typing, so a trailing comma is not swallowed.
-  const [raw, setRaw] = useState(() => (Array.isArray(value) ? value.join(', ') : ''));
+  // Lists keep the raw text while typing, so a trailing comma or new line is not swallowed.
+  const lines = field.kind === 'lines';
+  const [raw, setRaw] = useState(() => (Array.isArray(value) ? value.join(lines ? '\n' : ', ') : ''));
 
   if (field.kind === 'image') {
     const pick = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -48,13 +49,13 @@ function FieldInput({ field, scope, value, onChange, onError }: { field: Field; 
       </div>
     );
   }
-  if (field.kind === 'tags') {
+  if (field.kind === 'tags' || lines) {
     return (
       <div className="field">
         <label htmlFor={id}>{field.label}</label>
-        <textarea id={id} rows={2} value={raw} onChange={event => {
+        <textarea id={id} rows={lines ? 10 : 2} value={raw} onChange={event => {
           setRaw(event.target.value);
-          onChange(event.target.value.split(',').map(part => part.trim()).filter(Boolean));
+          onChange(event.target.value.split(lines ? '\n' : ',').map(part => part.trim()).filter(Boolean));
         }} />
       </div>
     );
@@ -112,7 +113,7 @@ function Collection({ spec, items, onChange, onError }: { spec: CollectionSpec; 
   const [editing, setEditing] = useState<string | null>(null);
   const blank = (): Item => Object.assign(
     { id: newId(spec.prefix) },
-    Object.fromEntries(spec.fields.map(field => [field.key, field.kind === 'tags' ? [] : ''])),
+    Object.fromEntries(spec.fields.map(field => [field.key, field.kind === 'tags' || field.kind === 'lines' ? [] : ''])),
   ) as Item;
   const [fresh, setFresh] = useState<Item | null>(null);
   const move = (index: number, by: number) => {
@@ -241,6 +242,7 @@ export function Admin() {
             <section>
               <h2>Publish your edits</h2>
               <p>Edits are saved only in this browser until you publish them. Download <code>content.json</code>, replace <code>src/content.json</code> in the project with it, then push to GitHub.</p>
+              <p>The French page keeps its own text in <code>src/content.fr.json</code>. New entries appear there in English until they are translated.</p>
               <button type="button" className="primary" onClick={publish}>Download content.json</button>
             </section>
             <section>

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Certification } from '../types';
 import { imageSrc } from '../store';
+import { t } from '../i18n';
 
 export function Certificates({ items }: { items: Certification[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -25,9 +26,9 @@ export function Certificates({ items }: { items: Certification[] }) {
       <dialog ref={dialog} aria-label={open?.title} onClick={e => e.target === dialog.current && dialog.current.close()}>
         {open && (
           <div>
-            <img src={imageSrc(open.image)} alt={`Certificate: ${open.title}`} />
+            <img src={imageSrc(open.image)} alt={`${t.certificate} ${open.title}`} />
             <p><strong>{open.title}</strong> {open.issuedPeriod}</p>
-            <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+            <button type="button" onClick={() => dialog.current?.close()}>{t.close}</button>
           </div>
         )}
       </dialog>
