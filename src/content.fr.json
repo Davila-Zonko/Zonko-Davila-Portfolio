@@ -137,7 +137,15 @@
       ]
     },
     "proj-1": {
-      "description": "Aide les dentistes à gérer leur emploi du temps et les rendez-vous de leurs patients."
+      "description": "Une application de révision pour les étudiants en odontologie, avec un atlas d’anatomie, des leçons de physiologie et un quiz.",
+      "problem": "Les étudiants en odontologie ont beaucoup de noms et de mécanismes à mémoriser, et une seule lecture ne suffit pas pour savoir si l’on a retenu.",
+      "part": "J’ai construit l’application avec React. Les leçons et les questions sont dans des fichiers de données séparés, pour en ajouter sans toucher aux pages.",
+      "result": "Une application fonctionnelle pour consulter les dents, les os de la face et les nerfs, suivre la mastication et la déglutition étape par étape, et se tester avec des réponses expliquées.",
+      "captions": [
+        "La page d’accueil, avec les trois parties de l’application.",
+        "La mastication et la déglutition, expliquées étape par étape.",
+        "Chaque réponse du quiz est accompagnée d’une explication."
+      ]
     },
     "proj-2": {
       "title": "Hospital Management",

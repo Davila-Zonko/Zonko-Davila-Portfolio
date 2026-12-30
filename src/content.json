@@ -262,11 +262,29 @@
     {
       "id": "proj-1",
       "title": "Odontology",
-      "description": "Helps dental practitioners manage their schedules and patient appointments.",
+      "description": "A study app for dental students, with an anatomy atlas, physiology lessons and a quiz.",
       "image": "",
-      "githubUrl": "",
+      "githubUrl": "https://github.com/Davila-Zonko/Odontology",
       "tags": [
-        "Full-stack"
+        "React",
+        "Tailwind CSS"
+      ],
+      "problem": "Dental students have a lot of names and mechanisms to memorise, and reading them once is not enough to know if they stuck.",
+      "part": "I built the app in React. Its lessons and questions sit in separate data files, so new ones can be added without touching the pages.",
+      "result": "A working app to look up teeth, facial bones and nerves, follow chewing and swallowing step by step, and test yourself with explained answers.",
+      "screens": [
+        {
+          "image": "screens/odontology-home.webp",
+          "caption": "The home page, with the three parts of the app."
+        },
+        {
+          "image": "screens/odontology-physiology.webp",
+          "caption": "Chewing and swallowing, explained step by step."
+        },
+        {
+          "image": "screens/odontology-quiz.webp",
+          "caption": "Every quiz answer comes with an explanation."
+        }
       ]
     },
     {
