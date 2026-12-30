@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { AppIcon, type App as AppName } from './components/AppIcon';
 import { Certificates } from './components/Certificates';
+import { ContactForm } from './components/ContactForm';
+import { CvDialog } from './components/CvDialog';
 import { Experience } from './components/Experience';
 import { PalmShadow } from './components/PalmShadow';
 import { PharmacySign } from './components/PharmacySign';
@@ -74,10 +77,21 @@ export function App() {
   const current = useCurrentSection();
   const s = content.settings;
   const paragraphs = [s.aboutParagraph1, s.aboutParagraph2, s.aboutParagraph3, s.aboutParagraph4].filter(p => p.trim());
-  const contact = s.contactEmail ? `mailto:${s.contactEmail}` : safeUrl(s.linkedinUrl);
-  const links = [['GitHub', s.githubUrl], ['LinkedIn', s.linkedinUrl], ['Internet Archive', s.bookUrl]].filter(([, url]) => safeUrl(url));
   const phones = [s.phone1, s.phone2].filter(Boolean);
   const whatsapp = (s.whatsapp ?? '').replace(/\D/g, '');
+  const cv = useRef<HTMLDialogElement>(null);
+  const openCv = () => {
+    setMenu(false);
+    cv.current?.showModal();
+    cv.current?.scrollTo(0, 0);
+  };
+  const apps = ([
+    ['whatsapp', 'WhatsApp', whatsapp && `https://wa.me/${whatsapp}`],
+    ['email', 'Email', s.contactEmail && `mailto:${s.contactEmail}`],
+    ['linkedin', 'LinkedIn', safeUrl(s.linkedinUrl)],
+    ['github', 'GitHub', safeUrl(s.githubUrl)],
+    ['archive', 'Internet Archive', safeUrl(s.bookUrl)],
+  ] as [AppName, string, string | undefined][]).filter(([, , url]) => url);
 
   return (
     <>
@@ -85,7 +99,12 @@ export function App() {
       <header>
         <a className="brand" href="#top">{s.shortName}</a>
         <nav id="menu" className={menu ? 'open' : ''} aria-label="Main">
-          {NAV.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={current === id || undefined} onClick={() => setMenu(false)}>{label}</a>)}
+          {NAV.map(([id, label]) => (
+            <Fragment key={id}>
+              {id === 'contact' && <button type="button" onClick={openCv}>CV</button>}
+              <a href={`#${id}`} aria-current={current === id || undefined} onClick={() => setMenu(false)}>{label}</a>
+            </Fragment>
+          ))}
         </nav>
         <ThemeToggle />
         <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
@@ -182,29 +201,26 @@ export function App() {
         <div className="foot">
           <div>
             <h2>Have a project, a class or an internship in mind?</h2>
-            <div className="reach">
-              {contact && (
-                <a className="button" href={contact} {...(s.contactEmail ? {} : { target: '_blank', rel: 'noopener' })}>
-                  {s.contactEmail || 'Message me on LinkedIn'}
-                </a>
-              )}
-              {s.contactEmail && <CopyButton text={s.contactEmail} />}
-              {whatsapp && <a className="button" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a>}
-            </div>
-            {phones.length > 0 && (
-              <ul className="phones">
-                {phones.map(phone => <li key={phone}><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>)}
-              </ul>
-            )}
+            <ul className="apps">
+              {apps.map(([app, label, url]) => (
+                <li key={app}>
+                  <a href={url} {...(app === 'email' ? {} : { target: '_blank', rel: 'noopener' })}><span><AppIcon app={app} /></span>{label}</a>
+                </li>
+              ))}
+            </ul>
+            <ul className="direct">
+              {s.contactEmail && <li><a href={`mailto:${s.contactEmail}`}>{s.contactEmail}</a> <CopyButton text={s.contactEmail} /></li>}
+              {phones.map(phone => <li key={phone}><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>)}
+            </ul>
           </div>
-          <ul>{links.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noopener">{label}</a></li>)}</ul>
+          {(whatsapp || s.contactEmail) && <ContactForm whatsapp={whatsapp} email={s.contactEmail} />}
         </div>
         <p className="fine">
           <span>© {new Date().getFullYear()} {s.fullName}, Yaoundé</span>
           <a href="#top">Back to top</a>
-          <a href="/admin/">Admin</a>
         </p>
       </footer>
+      <CvDialog dialog={cv} name={s.fullName} />
     </>
   );
 }
