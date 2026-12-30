@@ -16,15 +16,6 @@ export interface Settings {
   aboutParagraph2: string;
   aboutParagraph3: string;
   aboutParagraph4: string;
-  featuredTitle: string;
-  featuredStory: string;
-  featuredSummary: string;
-  featuredGrade: string;
-  featuredGradeLabel: string;
-  featuredFeatures: string;
-  featuredStack: string;
-  nextTitle: string;
-  nextSummary: string;
   githubUrl: string;
   linkedinUrl: string;
   bookTitle: string;
@@ -34,6 +25,8 @@ export interface Settings {
   brandText: string;
   brandImage: string;
   contactEmail: string;
+  phone1: string;
+  phone2: string;
   statRank: string;
   statRepos: string;
   statLanguages: string;

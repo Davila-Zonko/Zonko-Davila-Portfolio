@@ -24,20 +24,6 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
     ],
   },
   {
-    title: 'Featured project',
-    fields: [
-      { key: 'featuredTitle', label: 'Heading' },
-      { key: 'featuredStory', label: 'How it began', kind: 'long' },
-      { key: 'featuredSummary', label: 'What you built', kind: 'long' },
-      { key: 'featuredGrade', label: 'Result' },
-      { key: 'featuredGradeLabel', label: 'Text under the result' },
-      { key: 'featuredFeatures', label: 'Features, separated by commas', kind: 'long' },
-      { key: 'featuredStack', label: 'Technologies, separated by commas', kind: 'long' },
-      { key: 'nextTitle', label: 'Next project, heading' },
-      { key: 'nextSummary', label: 'Next project, text', kind: 'long' },
-    ],
-  },
-  {
     title: 'About',
     fields: [
       { key: 'aboutParagraph1', label: 'Paragraph 1', kind: 'long' },
@@ -68,6 +54,8 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
     title: 'Contact and links',
     fields: [
       { key: 'contactEmail', label: 'Contact email (LinkedIn is used while this is empty)', kind: 'email' },
+      { key: 'phone1', label: 'Phone number, with country code' },
+      { key: 'phone2', label: 'Second phone number' },
       { key: 'githubUrl', label: 'GitHub', kind: 'url' },
       { key: 'linkedinUrl', label: 'LinkedIn', kind: 'url' },
     ],

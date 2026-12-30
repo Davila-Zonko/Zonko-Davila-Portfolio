@@ -37,7 +37,7 @@ The password runs in the browser, so it keeps casual visitors out of the editor 
 | Path | What it is |
 | --- | --- |
 | `src/App.tsx` | The public page |
-| `src/components/` | The LED sign, record transfer, project boxes and certificates |
+| `src/components/` | The LED sign, project boxes and certificates |
 | `src/signPrograms.ts` | What the LED sign can show |
 | `src/styles.css` | Colours, type and layout, for day and night |
 | `src/admin/` | The editor |

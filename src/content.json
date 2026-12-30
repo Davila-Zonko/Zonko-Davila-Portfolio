@@ -18,18 +18,9 @@
     "aboutParagraph2": "Most of my projects start with a problem I have seen in Cameroon, often in healthcare. I model it first, with UML or MERISE, and then I build it. Lately I spend more and more of my time on data science, analytics and databases.",
     "aboutParagraph3": "Teaching is my dream profession. At HI-MED I help students prepare for medical and engineering entrance exams in mathematics, physics, chemistry and biology. Explaining something until it clicks has made me a better engineer.",
     "aboutParagraph4": "",
-    "featuredTitle": "When a patient changes hospital, the record should follow.",
-    "featuredStory": "SynapseCare began with my own family. When someone close to me was transferred between hospitals, their medical information was hard to reach and harder to pass on.",
-    "featuredSummary": "So I designed and built a web platform where hospitals exchange patient records securely. I took it from the first UML diagrams to a working system, and defended it in October 2026.",
-    "featuredGrade": "19.5/20",
-    "featuredGradeLabel": "for my final defence",
-    "featuredFeatures": "Electronic patient records, Record exchange between hospitals, Appointments, Teleconsultation, Specialist video conferences, Laboratory requests, Patient follow-up, Emergency assistance, AI health assistant",
-    "featuredStack": "React, Node.js, TypeScript, Fastify, PostgreSQL, Mocha, UML, 2TUP",
-    "nextTitle": "HomeoTrace follows one patient over time.",
-    "nextSummary": "My next health project looks at the months between visits. Patients and doctors record blood pressure, blood glucose and other measurements, and the platform shows how they are changing. It needs no connected devices, and the AI has no unnecessary access to private records.",
     "githubUrl": "https://github.com/Davila-Zonko",
     "linkedinUrl": "https://www.linkedin.com/in/davila-zonko-78385633a",
-    "contactEmail": "",
+    "contactEmail": "davilagrace312@gmail.com",
     "statRank": "2nd",
     "statRepos": "51",
     "statLanguages": "3",
@@ -38,7 +29,9 @@
     "bookUrl": "https://archive.org/details/behind-the-silence-Davila-Zonko",
     "bookCover": "behind-the-silence.webp",
     "brandText": "Medsoft is my medical and digital services brand. Its promise is to blend code with care for a healthier tomorrow.",
-    "brandImage": "medsoft.webp"
+    "brandImage": "medsoft.webp",
+    "phone1": "+237 654 06 80 30",
+    "phone2": "+237 622 17 61 03"
   },
   "experience": [
     {
@@ -165,6 +158,28 @@
     }
   ],
   "projects": [
+    {
+      "id": "proj-7",
+      "title": "SynapseCare",
+      "description": "Lets hospitals exchange patient records securely, with appointments, teleconsultation and an AI health assistant. My final defence scored 19.5/20.",
+      "image": "",
+      "githubUrl": "",
+      "tags": [
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "proj-8",
+      "title": "HomeoTrace",
+      "description": "Follows a patient's blood pressure, blood glucose and other measurements, so doctors can see how they change over time.",
+      "image": "",
+      "githubUrl": "https://github.com/Davila-Zonko/HomeoTrace",
+      "tags": [
+        "Python"
+      ]
+    },
     {
       "id": "proj-1",
       "title": "Odontology",

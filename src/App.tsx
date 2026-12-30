@@ -3,18 +3,15 @@ import { Certificates } from './components/Certificates';
 import { PalmShadow } from './components/PalmShadow';
 import { PharmacySign } from './components/PharmacySign';
 import { ProjectPack } from './components/ProjectPack';
-import { RecordTransfer } from './components/RecordTransfer';
 import { imageSrc, loadContent, safeUrl } from './store';
 
 const NAV = [
-  ['synapsecare', 'SynapseCare'],
+  ['top', 'Home'],
   ['projects', 'Projects'],
   ['skills', 'Skills'],
   ['about', 'About'],
-  ['writing', 'Book'],
-  ['certificates', 'Certificates'],
+  ['contact', 'Contact me'],
 ];
-const list = (text: string): string[] => text.split(',').map(part => part.trim()).filter(Boolean);
 
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? 'light');
@@ -43,6 +40,7 @@ export function App() {
   const paragraphs = [s.aboutParagraph1, s.aboutParagraph2, s.aboutParagraph3, s.aboutParagraph4].filter(p => p.trim());
   const contact = s.contactEmail ? `mailto:${s.contactEmail}` : safeUrl(s.linkedinUrl);
   const links = [['GitHub', s.githubUrl], ['LinkedIn', s.linkedinUrl], ['Internet Archive', s.bookUrl]].filter(([, url]) => safeUrl(url));
+  const phones = [s.phone1, s.phone2].filter(Boolean);
   const stats = [
     [s.statRank, 'in my class, Level 1'],
     [s.statRepos, 'public repositories'],
@@ -58,7 +56,6 @@ export function App() {
           {NAV.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}
         </nav>
         <ThemeToggle />
-        <a className="button" href="#contact">Get in touch</a>
         <button type="button" className="menu" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
       </header>
 
@@ -70,7 +67,7 @@ export function App() {
               <h1>{s.heroHeading}</h1>
               <p>{s.heroSubtitle}</p>
               <div className="actions">
-                <a className="button" href="#synapsecare">See my work</a>
+                <a className="button" href="#projects">See my work</a>
                 <span>{s.availability}</span>
               </div>
             </div>
@@ -86,47 +83,10 @@ export function App() {
           </dl>
         </section>
 
-        <section className="case" id="synapsecare">
-          <div className="case-top">
-            <div>
-              <h2>{s.featuredTitle}</h2>
-              <p>{s.featuredStory}</p>
-              <p>{s.featuredSummary}</p>
-            </div>
-            <p className="grade"><strong>{s.featuredGrade}</strong> {s.featuredGradeLabel}</p>
-          </div>
-          <RecordTransfer />
-          <div className="case-facts">
-            <div>
-              <h3>What SynapseCare does</h3>
-              <ul>{list(s.featuredFeatures).map(item => <li key={item}>{item}</li>)}</ul>
-            </div>
-            <div>
-              <h3>Built with</h3>
-              <p>{list(s.featuredStack).join(', ')}</p>
-            </div>
-          </div>
-          <div className="next">
-            <div>
-              <h3>{s.nextTitle}</h3>
-              <p>{s.nextSummary}</p>
-            </div>
-            <figure>
-              <svg viewBox="0 0 420 170" role="img" aria-label="Example chart of blood pressure readings settling into the normal range over six months">
-                <rect className="n-range" x="0" y="92" width="420" height="44" />
-                <path className="n-line" d="M10 34L78 48L146 40L214 74L282 88L350 104L410 110" />
-                {[[10, 34], [78, 48], [146, 40], [214, 74], [282, 88], [350, 104], [410, 110]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="6" />)}
-                <text x="10" y="127">Target range</text>
-              </svg>
-              <figcaption>Blood pressure over six months, example data</figcaption>
-            </figure>
-          </div>
-        </section>
-
         <section className="projects" id="projects">
           <div className="head">
             <h2>What I've built</h2>
-            <p>Each one started with a specific problem. The code is on GitHub.</p>
+            <p>Each one started with a specific problem.</p>
           </div>
           <ul className="packs">{content.projects.map((project, i) => <ProjectPack key={project.id} project={project} index={i} />)}</ul>
           {safeUrl(s.githubUrl) && <a className="more" href={`${s.githubUrl}?tab=repositories`} target="_blank" rel="noopener">See all {s.statRepos} repositories on GitHub</a>}
@@ -211,6 +171,11 @@ export function App() {
               <a className="button" href={contact} {...(s.contactEmail ? {} : { target: '_blank', rel: 'noopener' })}>
                 {s.contactEmail || 'Message me on LinkedIn'}
               </a>
+            )}
+            {phones.length > 0 && (
+              <ul className="phones">
+                {phones.map(phone => <li key={phone}><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>)}
+              </ul>
             )}
           </div>
           <ul>{links.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noopener">{label}</a></li>)}</ul>

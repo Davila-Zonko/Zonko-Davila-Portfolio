@@ -9,6 +9,27 @@ interface Design {
 
 /** Artwork for each medicine box, drawn on a 200 x 120 field. */
 const DESIGNS: Record<string, Design> = {
+  synapsecare: {
+    look: 'mint',
+    art: (
+      <>
+        <path className="a2" d="M0 98H200V120H0Z" />
+        <path className="a1" d="M20 48H76V98H20ZM124 48H180V98H124Z" />
+        <path className="a5" d="M43 58H53V68H63V78H53V88H43V78H33V68H43ZM147 58H157V68H167V78H157V88H147V78H137V68H147Z" />
+        <path className="a4" d="M48 36C68 14 132 14 152 36M152 36L137 34M152 36L149 21" />
+      </>
+    ),
+  },
+  homeotrace: {
+    look: 'plum',
+    art: (
+      <>
+        <path className="a2" d="M0 66H200V104H0Z" />
+        <path className="a4" d="M14 26L48 40L82 30L116 62L150 74L186 82" />
+        <path className="a1" d="M14 17A9 9 0 1 0 14 35A9 9 0 1 0 14 17ZM48 31A9 9 0 1 0 48 49A9 9 0 1 0 48 31ZM82 21A9 9 0 1 0 82 39A9 9 0 1 0 82 21ZM116 53A9 9 0 1 0 116 71A9 9 0 1 0 116 53ZM150 65A9 9 0 1 0 150 83A9 9 0 1 0 150 65ZM186 73A9 9 0 1 0 186 91A9 9 0 1 0 186 73Z" />
+      </>
+    ),
+  },
   odontology: {
     look: 'lilac',
     art: (
