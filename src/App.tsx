@@ -133,24 +133,14 @@ export function App() {
           </ol>
         </section>
 
-        {(s.bookTitle || s.brandText) && (
-          <section className="also" id="writing">
-            {s.bookTitle && (
-              <div className="book">
-                {s.bookCover && <img src={imageSrc(s.bookCover)} alt={`Cover of ${s.bookTitle}`} loading="lazy" />}
-                <div>
-                  <h2>{s.bookTitle}</h2>
-                  <p>{s.bookText}</p>
-                  {safeUrl(s.bookUrl) && <a className="button" href={s.bookUrl} target="_blank" rel="noopener">Read it on the Internet Archive</a>}
-                </div>
-              </div>
-            )}
-            {s.brandText && (
-              <div className="brand-card">
-                {s.brandImage && <img src={imageSrc(s.brandImage)} alt="Medsoft logo" loading="lazy" />}
-                <p>{s.brandText}</p>
-              </div>
-            )}
+        {s.bookTitle && (
+          <section className="book" id="writing">
+            {s.bookCover && <img src={imageSrc(s.bookCover)} alt={`Cover of ${s.bookTitle}`} loading="lazy" />}
+            <div>
+              <h2>{s.bookTitle}</h2>
+              <p>{s.bookText}</p>
+              {safeUrl(s.bookUrl) && <a className="button" href={s.bookUrl} target="_blank" rel="noopener">Read it on the Internet Archive</a>}
+            </div>
           </section>
         )}
 

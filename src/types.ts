@@ -22,8 +22,6 @@ export interface Settings {
   bookText: string;
   bookUrl: string;
   bookCover: string;
-  brandText: string;
-  brandImage: string;
   contactEmail: string;
   phone1: string;
   phone2: string;

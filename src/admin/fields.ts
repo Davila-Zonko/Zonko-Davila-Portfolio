@@ -40,14 +40,12 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
     ],
   },
   {
-    title: 'Book and brand',
+    title: 'Book',
     fields: [
       { key: 'bookTitle', label: 'Book title (leave empty to hide)' },
       { key: 'bookText', label: 'About the book', kind: 'long' },
       { key: 'bookUrl', label: 'Link to the book', kind: 'url' },
       { key: 'bookCover', label: 'Book cover', kind: 'image' },
-      { key: 'brandText', label: 'About Medsoft (leave empty to hide)', kind: 'long' },
-      { key: 'brandImage', label: 'Medsoft logo', kind: 'image' },
     ],
   },
   {

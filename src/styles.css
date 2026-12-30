@@ -154,15 +154,13 @@ a:hover > .pack { transform: translateY(-6px) rotate(-1deg); }
 .jobs h3 { margin-bottom: 6px; }
 .jobs small { display: block; margin-top: 8px; font-size: 15px; }
 
-/* Book and brand */
-.also { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; background: #4a1431; color: #fff; }
-.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
-.book img { width: 100%; box-shadow: 14px 14px 0 #cf1b62; }
-.book p { margin: 20px 0 28px; }
-.also .button { background: #fbc3d3; color: #3a0d25; }
-.also :focus-visible { outline-color: #fbc3d3; }
-.brand-card img { width: 100%; border-radius: 28px; }
-.brand-card p { margin-top: 16px; font-size: 16px; }
+/* Book */
+.book { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 7vw, 112px); align-items: center; background: #4a1431; color: #fff; }
+.book img { width: 100%; box-shadow: 16px 16px 0 #cf1b62; }
+.book h2 { font-size: clamp(30px, 4.4vw, 60px); }
+.book p { max-width: 54ch; margin: 24px 0 32px; font-size: clamp(17px, 1.4vw, 20px); }
+.book .button { background: #fbc3d3; color: #3a0d25; }
+.book :focus-visible { outline-color: #fbc3d3; }
 
 /* Certificates */
 .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 34px 26px; }
@@ -197,9 +195,10 @@ footer .button { background: #fbc3d3; color: #3a0d25; }
   nav a:hover { background: none; text-decoration: underline; }
 }
 @media (max-width: 760px) {
-  .hero-in, .about-top, .foot, .also { grid-template-columns: minmax(0, 1fr); }
+  .hero-in, .about-top, .foot, .book { grid-template-columns: minmax(0, 1fr); }
   .hero-show { justify-self: center; max-width: 460px; }
   .palm { height: 520px; }
+  .book img { max-width: 260px; }
   .roles { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: minmax(0, 1fr); }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
