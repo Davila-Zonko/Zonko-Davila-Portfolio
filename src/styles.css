@@ -126,6 +126,17 @@ a:hover > .pack { transform: translateY(-6px) rotate(-1deg); }
 .a3, .a4 { fill: none; stroke: var(--l); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .more { display: inline-block; margin-top: 48px; padding-block: 10px; font-weight: 600; }
 
+.has-screens { position: relative; }
+.see { margin-top: 6px; padding: 4px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; }
+.see::after { content: ''; position: absolute; inset: 0; }
+.has-screens:has(.see:hover) > .pack { transform: translateY(-6px) rotate(-1deg); }
+.packs .code { position: relative; z-index: 1; display: inline-block; margin-left: 18px; font-weight: 600; text-decoration: underline; }
+.screens { width: min(94vw, 920px); overscroll-behavior: contain; }
+.screens header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: var(--paper); }
+.screens figure { margin: 0; padding: 0 24px 30px; }
+.screens img { display: block; max-height: none; max-width: 100%; margin-inline: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.screens figcaption { margin-top: 10px; color: var(--soft); }
+
 /* Skills as blister packs */
 .skills { background: var(--wall); }
 .blisters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; }
@@ -182,6 +193,7 @@ footer { padding-bottom: 28px; background: var(--field); color: #fff; }
 .foot { display: grid; grid-template-columns: minmax(0, 2fr) auto; gap: 40px; align-items: end; }
 .foot h2 { max-width: 17ch; margin-bottom: 30px; font-size: clamp(29px, 4.2vw, 56px); }
 footer .button { background: #e4e5e8; color: #22242a; }
+.reach { display: flex; flex-wrap: wrap; gap: 12px; }
 .foot .phones { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 18px; }
 .phones a { white-space: nowrap; }
 .foot li a { display: block; padding: 9px 0; font: 500 17px var(--display); }

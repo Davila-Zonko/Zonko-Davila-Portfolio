@@ -25,6 +25,7 @@ export interface Settings {
   contactEmail: string;
   phone1: string;
   phone2: string;
+  whatsapp: string;
   statRank: string;
   statRepos: string;
   statLanguages: string;
@@ -45,6 +46,11 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Screen {
+  image: string;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -52,6 +58,7 @@ export interface Project {
   image: string;
   githubUrl: string;
   tags: string[];
+  screens?: Screen[];
 }
 
 export interface Certification {

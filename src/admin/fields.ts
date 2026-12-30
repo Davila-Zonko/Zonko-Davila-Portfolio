@@ -54,6 +54,7 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
       { key: 'contactEmail', label: 'Contact email (LinkedIn is used while this is empty)', kind: 'email' },
       { key: 'phone1', label: 'Phone number, with country code' },
       { key: 'phone2', label: 'Second phone number' },
+      { key: 'whatsapp', label: 'WhatsApp number, with country code (leave empty to hide the button)' },
       { key: 'githubUrl', label: 'GitHub', kind: 'url' },
       { key: 'linkedinUrl', label: 'LinkedIn', kind: 'url' },
     ],

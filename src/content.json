@@ -29,7 +29,8 @@
     "bookUrl": "https://archive.org/details/behind-the-silence-Davila-Zonko",
     "bookCover": "behind-the-silence.webp",
     "phone1": "+237 654 06 80 30",
-    "phone2": "+237 622 17 61 03"
+    "phone2": "+237 622 17 61 03",
+    "whatsapp": "+237 654 06 80 30"
   },
   "experience": [
     {
@@ -52,7 +53,7 @@
       "id": "exp-3",
       "roleTitle": "Professional internship, Year 2",
       "organization": "REALIZE",
-      "dateLabel": "2025 to 2026",
+      "dateLabel": "July to September 2026",
       "description": "I designed and built SynapseCare here, and led its UML modelling, interface design and academic documentation.",
       "tags": []
     },
@@ -60,8 +61,8 @@
       "id": "exp-6",
       "roleTitle": "Academic internship, Year 1",
       "organization": "Nanodev",
-      "dateLabel": "2024 to 2025",
-      "description": "I gained hands-on experience in web development, database management and software projects.",
+      "dateLabel": "August to September 2025",
+      "description": "I worked on Mira, querying its database, and gained hands-on experience in web development and database management.",
       "tags": []
     },
     {
@@ -174,6 +175,20 @@
         "React",
         "Node.js",
         "PostgreSQL"
+      ],
+      "screens": [
+        {
+          "image": "screens/synapsecare-records.webp",
+          "caption": "A patient's medical record, shared between connected hospitals. Names are hidden."
+        },
+        {
+          "image": "screens/synapsecare-assistant.webp",
+          "caption": "Synapse AI answers health questions without access to the patient's records."
+        },
+        {
+          "image": "screens/synapsecare-login.webp",
+          "caption": "The sign-in page for patients and hospital staff."
+        }
       ]
     },
     {

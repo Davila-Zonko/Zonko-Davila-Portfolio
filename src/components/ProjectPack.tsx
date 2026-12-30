@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Project } from '../types';
 import { imageSrc, safeUrl } from '../store';
 
@@ -111,6 +111,12 @@ function designFor(project: Project, index: number): Design {
 export function ProjectPack({ project, index }: { project: Project; index: number }) {
   const { look, art } = designFor(project, index);
   const url = safeUrl(project.githubUrl);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const screens = project.screens ?? [];
+  const open = () => {
+    dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+  };
   const box = (
     <div className={`pack ${look}`}>
       <div className="pack-top" />
@@ -124,6 +130,28 @@ export function ProjectPack({ project, index }: { project: Project; index: numbe
       </div>
     </div>
   );
+  if (screens.length > 0) {
+    return (
+      <li className="has-screens">
+        {box}
+        <span className="pack-text">{project.description}</span>
+        <button type="button" className="see" onClick={open}>See the screens</button>
+        {url && <a className="code" href={url} target="_blank" rel="noopener">View the code</a>}
+        <dialog ref={dialog} className="screens" aria-label={`Screens of ${project.title}`} onClick={e => e.target === dialog.current && dialog.current.close()}>
+          <header>
+            <h3>{project.title}</h3>
+            <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+          </header>
+          {screens.map(screen => (
+            <figure key={screen.image}>
+              <img src={imageSrc(screen.image)} alt={screen.caption} loading="lazy" />
+              <figcaption>{screen.caption}</figcaption>
+            </figure>
+          ))}
+        </dialog>
+      </li>
+    );
+  }
   return (
     <li>
       {url ? <a href={url} target="_blank" rel="noopener">{box}<span className="pack-text">{project.description} <b>View the code</b></span></a>

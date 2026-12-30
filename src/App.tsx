@@ -41,6 +41,7 @@ export function App() {
   const contact = s.contactEmail ? `mailto:${s.contactEmail}` : safeUrl(s.linkedinUrl);
   const links = [['GitHub', s.githubUrl], ['LinkedIn', s.linkedinUrl], ['Internet Archive', s.bookUrl]].filter(([, url]) => safeUrl(url));
   const phones = [s.phone1, s.phone2].filter(Boolean);
+  const whatsapp = (s.whatsapp ?? '').replace(/\D/g, '');
   const stats = [
     [s.statRank, 'in my class, Level 1'],
     [s.statRepos, 'public repositories'],
@@ -157,11 +158,14 @@ export function App() {
         <div className="foot">
           <div>
             <h2>Have a project, a class or an internship in mind?</h2>
-            {contact && (
-              <a className="button" href={contact} {...(s.contactEmail ? {} : { target: '_blank', rel: 'noopener' })}>
-                {s.contactEmail || 'Message me on LinkedIn'}
-              </a>
-            )}
+            <div className="reach">
+              {contact && (
+                <a className="button" href={contact} {...(s.contactEmail ? {} : { target: '_blank', rel: 'noopener' })}>
+                  {s.contactEmail || 'Message me on LinkedIn'}
+                </a>
+              )}
+              {whatsapp && <a className="button" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">Chat on WhatsApp</a>}
+            </div>
             {phones.length > 0 && (
               <ul className="phones">
                 {phones.map(phone => <li key={phone}><a href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a></li>)}
