@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "settings": {
     "fullName": "Zonko Mbianda Grace Davila",
     "shortName": "Davila Zonko",
@@ -387,14 +387,14 @@
     {
       "id": "book-become",
       "title": "The Person You Are Yet to Become",
-      "text": "My new book is about growing on purpose: knowing yourself, staying disciplined, getting back up and finding a direction. It promises no overnight change. Its stories all come from Cameroon, because success does not only happen far away.",
+      "text": "The book is about growing on purpose: knowing yourself, staying disciplined, getting back up and finding a direction. It promises no overnight change. Its stories all come from Cameroon, because success does not only happen far away.",
       "url": "https://archive.org/details/the-person-you-are-yet-to-become",
       "cover": "the-person-you-are-yet-to-become.webp"
     },
     {
       "id": "book-silence",
       "title": "Behind the Silence",
-      "text": "My first book is about depression: its hidden signs, how it feels from the inside, and how it touches the people nearby. It is for anyone living with it, and for anyone trying to understand someone they love.",
+      "text": "The book is about depression: its hidden signs, how it feels from the inside, and how it touches the people nearby. It is for anyone living with it, and for anyone trying to understand someone they love.",
       "url": "https://archive.org/details/behind-the-silence-Davila-Zonko",
       "cover": "behind-the-silence.webp"
     }
