@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "settings": {
     "fullName": "Zonko Mbianda Grace Davila",
     "shortName": "Davila Zonko",
@@ -22,10 +22,7 @@
     "linkedinUrl": "https://www.linkedin.com/in/davila-zonko-78385633a",
     "contactEmail": "davilagrace312@gmail.com",
     "statRepos": "51",
-    "bookTitle": "Behind the Silence",
-    "bookText": "I also write. My book is about depression: its hidden signs, how it feels from the inside, and how it touches the people nearby. It is for anyone living with it, and for anyone trying to understand someone they love.",
-    "bookUrl": "https://archive.org/details/behind-the-silence-Davila-Zonko",
-    "bookCover": "behind-the-silence.webp",
+    "archiveUrl": "https://archive.org/search?query=creator%3A%28%22Davila+Zonko%22+OR+%22Zonko+Mbianda+Grace+Davila%22%29",
     "phone1": "+237 654 06 80 30",
     "phone2": "+237 622 17 61 03",
     "whatsapp": "+237 654 06 80 30",
@@ -384,6 +381,22 @@
           "caption": "A member’s account, with reward points and listings."
         }
       ]
+    }
+  ],
+  "books": [
+    {
+      "id": "book-become",
+      "title": "The Person You Are Yet to Become",
+      "text": "My new book is about growing on purpose: knowing yourself, staying disciplined, getting back up and finding a direction. It promises no overnight change. Its stories all come from Cameroon, because success does not only happen far away.",
+      "url": "https://archive.org/details/the-person-you-are-yet-to-become",
+      "cover": "the-person-you-are-yet-to-become.webp"
+    },
+    {
+      "id": "book-silence",
+      "title": "Behind the Silence",
+      "text": "My first book is about depression: its hidden signs, how it feels from the inside, and how it touches the people nearby. It is for anyone living with it, and for anyone trying to understand someone they love.",
+      "url": "https://archive.org/details/behind-the-silence-Davila-Zonko",
+      "cover": "behind-the-silence.webp"
     }
   ],
   "articles": [

@@ -16,7 +16,7 @@ const en = {
   basedIn: 'Based in', school: 'School', year: 'Year', languages: 'Languages',
   now: 'Now', experience: 'Where I show up',
   lessons: 'Practise with me', lessonsNote: 'One exam-style question per subject. Try it before you open the solution.', solution: 'Show the solution',
-  coverOf: 'Cover of', readBook: 'Read it on the Internet Archive',
+  books: 'My books', booksNote: 'I also write. You can read them online.', coverOf: 'Cover of', readBook: 'Read it on the Internet Archive',
   articles: 'Articles', readArticle: 'Read the article',
   certificates: 'Certificates', certificatesNote: 'Select one to read it.', certificate: 'Certificate:',
   contact: 'Have a project, a class or an internship in mind?',
@@ -43,7 +43,7 @@ const fr: typeof en = {
   basedIn: 'Ville', school: 'École', year: 'Niveau', languages: 'Langues',
   now: 'En ce moment', experience: 'Mon parcours',
   lessons: 'Entraînez-vous avec moi', lessonsNote: 'Une question de type concours par matière. Essayez avant d’ouvrir la solution.', solution: 'Voir la solution',
-  coverOf: 'Couverture de', readBook: 'Le lire sur Internet Archive',
+  books: 'Mes livres', booksNote: 'J’écris aussi. Vous pouvez les lire en ligne.', coverOf: 'Couverture de', readBook: 'Le lire sur Internet Archive',
   articles: 'Articles', readArticle: 'Lire l’article',
   certificates: 'Certificats', certificatesNote: 'Sélectionnez un certificat pour le lire.', certificate: 'Certificat :',
   contact: 'Un projet, un cours ou un stage en tête ?',
@@ -61,7 +61,7 @@ const fr: typeof en = {
 export const t = FRENCH ? fr : en;
 
 type Patch = Record<string, Record<string, unknown>>;
-const LISTS = ['experience', 'skillGroups', 'certifications', 'steps', 'now', 'articles', 'lessons'] as const;
+const LISTS = ['experience', 'skillGroups', 'certifications', 'steps', 'now', 'books', 'articles', 'lessons'] as const;
 
 /** Lays the French text over the content. Anything not translated yet stays in English. */
 export function localize(content: Content): Content {

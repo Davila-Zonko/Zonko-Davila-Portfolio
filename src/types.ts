@@ -18,10 +18,7 @@ export interface Settings {
   aboutParagraph4: string;
   githubUrl: string;
   linkedinUrl: string;
-  bookTitle: string;
-  bookText: string;
-  bookUrl: string;
-  bookCover: string;
+  archiveUrl: string;
   contactEmail: string;
   phone1: string;
   phone2: string;
@@ -85,6 +82,14 @@ export interface Article {
   paragraphs: string[];
 }
 
+export interface Book {
+  id: string;
+  title: string;
+  text: string;
+  url: string;
+  cover: string;
+}
+
 export interface Lesson {
   id: string;
   subject: string;
@@ -103,6 +108,7 @@ export interface Content {
   certifications: Certification[];
   steps: Note[];
   now: Note[];
+  books: Book[];
   articles: Article[];
   lessons: Lesson[];
 }

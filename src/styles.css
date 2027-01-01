@@ -216,19 +216,22 @@ a:hover > .pack { transform: translateY(-6px) rotate(-1deg); }
 .lessons details ol { display: grid; gap: 8px; margin: 10px 0 14px; }
 .lessons details strong { display: inline-block; padding: 8px 18px; border-radius: 99px; background: var(--field); color: #fff; }
 
-/* Book */
-.book { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(32px, 7vw, 112px); align-items: center; background: #2b2d34; color: #fff; }
-.book img { width: 100%; box-shadow: 16px 16px 0 #00845a; }
-.book h2 { font-size: clamp(30px, 4.4vw, 60px); }
-.book p { max-width: 54ch; margin: 24px 0 32px; font-size: clamp(17px, 1.4vw, 20px); }
-.book .button { background: #e4e5e8; color: #22242a; }
-.book :focus-visible { outline-color: #e4e5e8; }
+/* Books */
+.books { background: #2b2d34; color: #fff; }
+.books .head p { color: #c9ccd3; }
+.books ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px); }
+.books li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(28px, 3vw, 44px); align-items: start; }
+.books img { width: 100%; box-shadow: 12px 12px 0 #00845a; }
+.books h3 { font-size: clamp(22px, 2vw, 30px); }
+.books li p { max-width: 54ch; margin: 16px 0 24px; font-size: 17px; }
+.books .button { background: #e4e5e8; color: #22242a; }
+.books :focus-visible { outline-color: #e4e5e8; }
 
 /* Articles */
 .articles { background: #2b2d34; color: #fff; }
 /* At night the exercises above are this same grey. */
-:root[data-theme='dark'] :is(.book, .articles) { background: var(--skirt); }
-.book + .articles { padding-top: 0; }
+:root[data-theme='dark'] :is(.books, .articles) { background: var(--skirt); }
+.books + .articles { padding-top: 0; }
 .articles h2 { font-size: clamp(24px, 2.4vw, 32px); }
 .reads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px clamp(32px, 5vw, 80px); margin-top: 28px; }
 .reads li { padding-top: 24px; border-top: 1px solid #5b616d; }
@@ -293,11 +296,15 @@ footer { padding-bottom: 28px; background: var(--field); color: #fff; }
   nav a:last-child { margin: 0; padding-inline: 0; background: none; color: inherit; }
   nav :hover, nav a[aria-current]:not(:last-child) { background: none; text-decoration: underline; }
 }
+@media (max-width: 1280px) {
+  .books ul { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
-  .hero-in, .about-top, .foot, .book, .how ol, .lessons > ul { grid-template-columns: minmax(0, 1fr); }
+  .hero-in, .about-top, .foot, .how ol, .lessons > ul { grid-template-columns: minmax(0, 1fr); }
   .hero-show { justify-self: center; max-width: 460px; }
   .palm { height: 520px; }
-  .book img { max-width: 260px; }
+  .books li { grid-template-columns: minmax(0, 1fr); }
+  .books img { max-width: 260px; }
   .roles { grid-template-columns: minmax(0, 1fr); }
   .past { row-gap: 0; }
   .past > li { padding: 0 0 36px 32px; border-top: 0; border-left: 3px solid var(--foil-edge); }

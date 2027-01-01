@@ -92,7 +92,7 @@ export function App() {
     ['email', 'Email', s.contactEmail && `mailto:${s.contactEmail}`],
     ['linkedin', 'LinkedIn', safeUrl(s.linkedinUrl)],
     ['github', 'GitHub', safeUrl(s.githubUrl)],
-    ['archive', 'Internet Archive', safeUrl(s.bookUrl)],
+    ['archive', 'Internet Archive', safeUrl(s.archiveUrl)],
   ] as [AppName, string, string | undefined][]).filter(([, , url]) => url);
 
   return (
@@ -225,14 +225,24 @@ export function App() {
           </section>
         )}
 
-        {s.bookTitle && (
-          <section className="book" id="writing">
-            {s.bookCover && <img src={imageSrc(s.bookCover)} alt={`${t.coverOf} ${s.bookTitle}`} loading="lazy" />}
-            <div>
-              <h2>{s.bookTitle}</h2>
-              <p>{s.bookText}</p>
-              {safeUrl(s.bookUrl) && <a className="button" href={s.bookUrl} target="_blank" rel="noopener">{t.readBook}</a>}
+        {content.books.length > 0 && (
+          <section className="books" id="writing">
+            <div className="head">
+              <h2>{t.books}</h2>
+              <p>{t.booksNote}</p>
             </div>
+            <ul>
+              {content.books.map(book => (
+                <li key={book.id}>
+                  {book.cover && <img src={imageSrc(book.cover)} alt={`${t.coverOf} ${book.title}`} loading="lazy" />}
+                  <div>
+                    <h3>{book.title}</h3>
+                    <p>{book.text}</p>
+                    {safeUrl(book.url) && <a className="button" href={book.url} target="_blank" rel="noopener" aria-label={`${t.readBook}, ${book.title}`}>{t.readBook}</a>}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

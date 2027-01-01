@@ -39,15 +39,6 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
     ],
   },
   {
-    title: 'Book',
-    fields: [
-      { key: 'bookTitle', label: 'Book title (leave empty to hide)' },
-      { key: 'bookText', label: 'About the book', kind: 'long' },
-      { key: 'bookUrl', label: 'Link to the book', kind: 'url' },
-      { key: 'bookCover', label: 'Book cover', kind: 'image' },
-    ],
-  },
-  {
     title: 'Contact and links',
     fields: [
       { key: 'contactEmail', label: 'Contact email (LinkedIn is used while this is empty)', kind: 'email' },
@@ -56,12 +47,13 @@ export const SETTINGS_PANELS: { title: string; fields: (Field & { key: keyof Set
       { key: 'whatsapp', label: 'WhatsApp number, with country code (leave empty to hide the button)' },
       { key: 'githubUrl', label: 'GitHub', kind: 'url' },
       { key: 'linkedinUrl', label: 'LinkedIn', kind: 'url' },
+      { key: 'archiveUrl', label: 'Internet Archive', kind: 'url' },
     ],
   },
 ];
 
 export interface CollectionSpec {
-  key: 'experience' | 'projects' | 'certifications' | 'skillGroups' | 'steps' | 'now' | 'articles' | 'lessons';
+  key: 'experience' | 'projects' | 'certifications' | 'skillGroups' | 'steps' | 'now' | 'books' | 'articles' | 'lessons';
   title: string;
   singular: string;
   prefix: string;
@@ -129,6 +121,15 @@ export const COLLECTIONS: CollectionSpec[] = [
       { key: 'question', label: 'Question', kind: 'long' },
       { key: 'steps', label: 'Solution, one step per line', kind: 'lines' },
       { key: 'answer', label: 'Answer' },
+    ],
+  },
+  {
+    key: 'books', title: 'Books', singular: 'book', prefix: 'book', detail: 'text',
+    fields: [
+      { key: 'title', label: 'Title', required: true },
+      { key: 'text', label: 'About the book', kind: 'long' },
+      { key: 'url', label: 'Link to the book', kind: 'url' },
+      { key: 'cover', label: 'Book cover', kind: 'image' },
     ],
   },
   {
